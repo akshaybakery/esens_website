@@ -59,7 +59,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"Is Esens Hospital open 24 hours?","acceptedAnswer":{"@type":"Answer","text":"Yes. Casualty is open 24 hours a day, all 365 days, with a doctor and nurses on duty. The laboratory, digital X-ray and pharmacy are also available through the night."}},
  {"@type":"Question","name":"Where is Esens Hospital located?","acceptedAnswer":{"@type":"Answer","text":"Near the New Bus Stand, Mathamangalam (M.M. Bazar), Kannur, Kerala 670306."}},
- {"@type":"Question","name":"When is the paediatrician available?","acceptedAnswer":{"@type":"Answer","text":"Monday to Saturday: Dr. Swetha U. K. from 9:00 to 11:00 AM and Dr. Afsal Ameen V. P. from 4:00 to 7:00 PM."}},
+ {"@type":"Question","name":"When is the paediatrician available?","acceptedAnswer":{"@type":"Answer","text":"Monday to Saturday: Dr. Swetha U. K. from 9:00 to 11:00 AM and Dr. Afsal Ameen V. P. from 4:30 to 7:00 PM."}},
  {"@type":"Question","name":"When does the neurologist visit?","acceptedAnswer":{"@type":"Answer","text":"Dr. Shaheer V. K. from Indiana Hospital, Mangalore consults on the first Sunday of every month, 7:30 AM to 1:00 PM."}},
  {"@type":"Question","name":"When is the General Medicine OPD?","acceptedAnswer":{"@type":"Answer","text":"Tuesday, Thursday, Saturday and Sunday, 4:00 to 6:00 PM, with Dr. S. J. Gopu and Dr. Yasin Jawahar."}},
  {"@type":"Question","name":"How do I book an appointment?","acceptedAnswer":{"@type":"Answer","text":"Call or WhatsApp +91 62357 69975, or send a request through the website. Your appointment is confirmed when reception contacts you with a time."}}
@@ -715,9 +715,9 @@ body.typing .mbar{display:none}
     <div class="faq">
       <details><summary>Is Esens Hospital open 24 hours?</summary><p>Yes. Casualty is open 24 hours a day, all 365 days, with a doctor and nurses on duty. The laboratory, digital X-ray and pharmacy are also available through the night.</p></details>
       <details><summary>Where is Esens Hospital?</summary><p>Near the New Bus Stand, Mathamangalam (M.M. Bazar), Kannur, Kerala 670306.</p></details>
-      <details><summary>When is the paediatrician available?</summary><p>Monday to Saturday: Dr. Swetha U. K. from 9:00 to 11:00 AM and Dr. Afsal Ameen V. P. from 4:00 to 7:00 PM. The paediatrics department also offers vaccination, growth monitoring, nutritional guidance and newborn care.</p></details>
+      <details><summary>When is the paediatrician available?</summary><p>Monday to Saturday: Dr. Swetha U. K. from 9:00 to 11:00 AM and Dr. Afsal Ameen V. P. from 4:30 to 7:00 PM. The paediatrics department also offers vaccination, growth monitoring, nutritional guidance and newborn care.</p></details>
       <details><summary>When is the General Medicine OPD?</summary><p>Tuesday, Thursday, Saturday and Sunday, 4:00 to 6:00 PM, with consultant physicians Dr. S. J. Gopu and Dr. Yasin Jawahar.</p></details>
-      <details><summary>When does the orthopaedic specialist consult?</summary><p>Dr. Gerard Savio consults on Mondays, 6:00 to 7:30 PM.</p></details>
+      <details><summary>When does the orthopaedic specialist consult?</summary><p>Dr. Gerard Savio consults on Mondays and Fridays, 6:00 to 7:30 PM.</p></details>
       <details><summary>When does the neurologist visit?</summary><p>Dr. Shaheer V. K. from Indiana Hospital, Mangalore consults on the first Sunday of every month, 7:30 AM to 1:00 PM.</p></details>
       <details><summary>Do specialists from Mangalore visit?</summary><p>Yes. Visiting consultants hold clinics in neurology, nephrology, endocrinology & diabetology, gastroenterology and oncology. Call reception for the next date.</p></details>
       <details><summary>Is my online request a confirmed appointment?</summary><p>No. An online request gives you a reference number. Your appointment is confirmed when reception calls or WhatsApps you with the time.</p></details>
@@ -816,7 +816,7 @@ const DEPTS=[
  {id:"gm",en:"General Medicine",ml:"ജനറൽ മെഡിസിൻ",meta:"Tue, Thu, Sat, Sun · 4–6 PM",d:"Consultant physicians for fever, infections, blood pressure, diabetes and other adult conditions.",treats:["Fever and infections","Blood pressure","Diabetes","Asthma and long-lasting cough"]},
  {id:"fm",paused:true,en:"Family Medicine",ml:"ഫാമിലി മെഡിസിൻ",d:"",treats:[]},
  {id:"paed",en:"Paediatrics",ml:"ശിശുരോഗ വിഭാഗം",meta:"Mon–Sat, morning & evening",d:"Two consultant paediatricians for infants, children and adolescents.",treats:["Vaccination","Growth monitoring","Nutritional guidance","Newborn care"]},
- {id:"ortho",en:"Orthopaedics",ml:"ഓർത്തോപീഡിക്സ്",meta:"Mondays · 6–7:30 PM",d:"Bones, joints, spine and sports injuries.",treats:["Joint replacement","Sports-related injuries","Spine-related problems","Fractures","Joint pain","Back and neck pain","Arthritis"]},
+ {id:"ortho",en:"Orthopaedics",ml:"ഓർത്തോപീഡിക്സ്",meta:"Mon & Fri · 6–7:30 PM",d:"Bones, joints, spine and sports injuries.",treats:["Joint replacement","Sports-related injuries","Spine-related problems","Fractures","Joint pain","Back and neck pain","Arthritis"]},
  {id:"neuro",en:"Neurology",ml:"ന്യൂറോളജി",d:"Brain, spine and nerve conditions — visiting neurologist from Indiana Hospital, Mangalore.",treats:["Headache and migraine","Seizures","Stroke follow-up","Numbness or weakness"]},
  {id:"pulmo",paused:true,en:"Pulmonology",ml:"പൾമണോളജി",d:"",treats:[]},
  {id:"ent",paused:true,en:"ENT",ml:"ഇ.എൻ.ടി",d:"",treats:[]},
@@ -833,13 +833,13 @@ const isActive=id=>DEPT[id]&&!DEPT[id].paused;
 const DEPT_SCHEDULE={gm:{days:[0,2,4,6],from:"16:00",to:"18:00"}};
 // photo: path to an approved headshot, e.g. "photos/dr-swetha.webp". Initials are shown until then.
 const ALL_DOCTORS=[
- {name:"Dr. Salihe Muhammed",dept:["casualty"],qual:"MBBS",title:"Casualty Medical Officer",type:"resident",note:"Casualty duty"},
+ {name:"Dr. Salihe Muhammed",dept:["casualty"],qual:"MBBS",title:"Casualty Medical Officer",type:"resident",note:"24×7 casualty — call to confirm"},
  {name:"Dr. S. J. Gopu",dept:["gm"],qual:"MD (General Medicine)",title:"Consultant Physician",type:"resident",deptSlots:"gm"},
  {name:"Dr. Yasin Jawahar",dept:["gm"],qual:"MD (General Medicine)",title:"Consultant Physician",type:"resident",deptSlots:"gm"},
  {name:"Dr. Shinil V",dept:["fm","pulmo"],type:"resident",slots:[{days:[1,3,5],from:"18:00",to:"20:00"}]},
  {name:"Dr. Swetha U. K.",dept:["paed"],qual:"MBBS, DNB (Paediatrics), MRCPCH (UK)",title:"Consultant Paediatrician",type:"resident",slots:[{days:[1,2,3,4,5,6],from:"09:00",to:"11:00"}]},
- {name:"Dr. Afsal Ameen V. P.",dept:["paed"],qual:"MBBS, MD (Paediatrics) · PALS & NALS (USA)",title:"Consultant Paediatrician",type:"resident",slots:[{days:[1,2,3,4,5,6],from:"16:00",to:"19:00"}]},
- {name:"Dr. Gerard Savio",dept:["ortho"],qual:"MBBS (Bombay), D'Ortho, DNB (Orthopaedics), MCh (Ortho)",title:"Consultant Orthopaedic Specialist",type:"resident",slots:[{days:[1],from:"18:00",to:"19:30"}]},
+ {name:"Dr. Afsal Ameen V. P.",dept:["paed"],qual:"MBBS, MD (Paediatrics) · PALS & NALS (USA)",title:"Consultant Paediatrician",type:"resident",slots:[{days:[1,2,3,4,5,6],from:"16:30",to:"19:00"}]},
+ {name:"Dr. Gerard Savio",dept:["ortho"],qual:"MBBS (Bombay), D'Ortho, DNB (Orthopaedics), MCh (Ortho)",title:"Consultant Orthopaedic Specialist",type:"resident",slots:[{days:[1,5],from:"18:00",to:"19:30"}]},
  {name:"Dr. Hardeep Haridas",dept:["ent"],type:"resident",slots:[{days:[1,3,5],from:"16:30",to:"18:00"}]},
  {name:"Dr. Shaheer V. K.",dept:["neuro"],qual:"MBBS, MD (General Medicine), DrNB (Neurology)",title:"Consultant Neurologist",type:"visiting",from:"Indiana Hospital, Mangalore",monthly:{rule:"firstSunday",from:"07:30",to:"13:00"}},
  {name:"Dr. Mayoor Vasanth Prabhu",dept:["nephro"],qual:"MD, DNB (Nephrology), FASN",title:"Consultant Nephrologist",type:"visiting",from:"KMC, Mangalore"},
@@ -960,7 +960,7 @@ function hoursText(doc){
   if(doc.deptSlots){const x=DEPT_SCHEDULE[doc.deptSlots];return `${daysText(x.days)} · ${fmt12(x.from)} – ${fmt12(x.to)}<div class="xs muted" style="font-weight:500">${L("Department OPD — call to check who is consulting","വിഭാഗം ഒ.പി. — ഏത് ഡോക്ടർ എന്ന് വിളിച്ച് ചോദിക്കുക")}</div>`;}
   if(doc.slots&&doc.slots.length) return doc.slots.map(s=>`${daysText(s.days)} · ${fmt12(s.from)} – ${fmt12(s.to)}`).join("<br>");
   if(doc.monthly) return `${L("First Sunday of every month","എല്ലാ മാസവും ആദ്യ ഞായർ")} · ${fmt12(doc.monthly.from)} – ${fmt12(doc.monthly.to)}`;
-  if(doc.note) return esc(L(doc.note,"കാഷ്വാലിറ്റി ഡ്യൂട്ടി"));
+  if(doc.note) return esc(L(doc.note,"24×7 കാഷ്വാലിറ്റി — വിളിച്ച് ഉറപ്പാക്കുക"));
   if(doc.type==="visiting") return L("Selected dates — call reception","നിശ്ചിത തീയതികൾ — റിസപ്ഷനിൽ വിളിക്കുക");
   return L("Call reception for OPD timings","ഒ.പി. സമയത്തിന് റിസപ്ഷനിൽ വിളിക്കുക");
 }
