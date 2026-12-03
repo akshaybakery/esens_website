@@ -46,7 +46,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "email": "care@esens.in",
   "contactPoint": [{"@type":"ContactPoint","telephone":"+91-4985-217056","contactType":"reception"}],
   "sameAs": ["https://www.instagram.com/esens_hospital/"],
-  "address": {"@type": "PostalAddress","streetAddress": "Near New Bus Stand, Mathamangalam (M.M. Bazar)","addressLocality": "Mathamangalam","addressRegion": "Kerala","postalCode": "670306","addressCountry": "IN"},
+  "hasMap": "https://maps.google.com/?cid=16714360541218253651",
+  "geo": {"@type":"GeoCoordinates","latitude":12.138787,"longitude":75.302234},
+  "address": {"@type": "PostalAddress","streetAddress": "Near New Bus Stand, Cheruthazham – Kuttur – Peringome Road, Mathamangalam (M.M. Bazar)","addressLocality": "Mathamangalam","addressRegion": "Kerala","postalCode": "670306","addressCountry": "IN"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens": "00:00","closes": "23:59"}],
   "emergencyService": "24×7 casualty",
   "numberOfBeds": 20,
@@ -499,6 +501,7 @@ body.typing .mbar{display:none}
         <a class="btn btn-secondary btn-lg maps-link" href="#" data-i18n="directions">Get Directions</a>
         <a class="btn btn-danger btn-lg" href="tel:+916235769975" data-i18n="casualty_btn">24×7 Casualty</a>
       </div>
+      <p class="small" id="g-rating" hidden style="margin:var(--s4) 0 0"></p>
       <dl class="facts">
         <div class="fact"><dt data-i18n="f_where">Where</dt><dd data-i18n="f_where_v">Near New Bus Stand, Mathamangalam</dd></div>
         <div class="fact"><dt data-i18n="f_open">Open</dt><dd data-i18n="f_open_v">24 hours, all 365 days</dd></div>
@@ -730,7 +733,7 @@ body.typing .mbar{display:none}
     <div class="contact-grid">
       <div class="card card-pad contact">
         <dl>
-          <div><dt data-i18n="c_addr">Address</dt><dd>Esens Hospital, Near New Bus Stand,<br>Mathamangalam (M.M. Bazar), Kannur, Kerala 670306</dd></div>
+          <div><dt data-i18n="c_addr">Address</dt><dd>Esens Hospital, Near New Bus Stand,<br>Cheruthazham – Kuttur – Peringome Road,<br>Mathamangalam (M.M. Bazar), Kannur, Kerala 670306<br><span class="small muted">Plus code: 48Q2+GV9 Mathamangalam</span></dd></div>
           <div><dt data-i18n="c_phone">Phone & WhatsApp</dt><dd><a href="tel:+916235769975" style="font-weight:600">+91 62357 69975</a></dd></div>
           <div><dt data-i18n="c_land">Landline</dt><dd><a href="tel:+914985217056" style="font-weight:600">04985 217056</a></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/esens_hospital/" target="_blank" rel="noopener">@esens_hospital</a></dd></div>
@@ -795,9 +798,11 @@ function track(event, params){ try{ if(typeof window.gtag==="function") window.g
 const CONFIG = {
   phone:"+916235769975", phoneDisplay:"+91 62357 69975", whatsapp:"916235769975", email:"care@esens.in",
   leadWebhook:"",   // Google Apps Script web-app URL (see SETUP.md)
-  mapsUrl:"https://www.google.com/maps/search/?api=1&query=Esens+Hospital+Mathamangalam+Kannur",
-  mapsEmbed:"https://www.google.com/maps?q=Esens+Hospital+Mathamangalam+Kannur&output=embed",
-  reviewsUrl:"https://www.google.com/search?q=Esens+Hospital+Mathamangalam+reviews",
+  // Google Business Profile (Maps place id 16714360541218253651, plus code 7J4Q48Q2+GV9)
+  mapsUrl:"https://maps.google.com/?cid=16714360541218253651",
+  mapsEmbed:"https://maps.google.com/maps?q=12.138787,75.302234&z=16&output=embed",
+  reviewsUrl:"https://share.google/K1xltCVwCmiqwHIum",
+  googleRating:{stars:"4.7",count:29}, // update from the Google profile now and then; set to null to hide
   heroPhoto:"",      // e.g. "photos/entrance.webp" — approved photo of the entrance or reception
   photos:[]          // more approved photos for the "Inside Esens" gallery
 };
@@ -1256,6 +1261,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElem
 (function(){
   $("#yr").textContent=new Date().getFullYear();
   $("#b-date").min=iso(nowIST());
+  if(CONFIG.googleRating){const r=$("#g-rating");r.hidden=false;r.innerHTML=`<a class="reviews-link" href="${CONFIG.reviewsUrl}" style="color:var(--text-2);text-decoration:none"><span aria-hidden="true" style="color:#B54708">★</span> <b style="color:var(--text)">${CONFIG.googleRating.stars}</b> on Google · <span style="text-decoration:underline">${CONFIG.googleRating.count} reviews</span></a>`;bindLinks();}
   if(CONFIG.heroPhoto){$("#hero-photo").insertAdjacentHTML("afterbegin",`<img src="${esc(CONFIG.heroPhoto)}" alt="Entrance of Esens Hospital, Mathamangalam">`);$("#hero-photo .photo-ph").remove();}
   let embedded=true;try{embedded=window.self!==window.top;}catch(e){}
   if(!embedded&&CONFIG.mapsEmbed){const i=document.createElement("iframe");i.src=CONFIG.mapsEmbed;i.loading="lazy";i.title="Map showing Esens Hospital";i.referrerPolicy="no-referrer-when-downgrade";$("#map").appendChild(i);}
