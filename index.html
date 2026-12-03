@@ -292,6 +292,20 @@ html[lang="ml"] .btn{overflow-wrap:anywhere}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--border)}
 .fact dt{font-size:13px;font-weight:600;color:var(--text-3);margin-bottom:4px}
 .fact dd{margin:0;font-size:15px;font-weight:600;color:var(--text)}
+.hero-card{padding:var(--s5);box-shadow:var(--shadow)}
+.hc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:var(--s4);border-bottom:1px solid var(--border)}
+.hc-label{margin:var(--s4) 0 var(--s2)}
+.hc-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.hc-list li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--border)}
+.hc-list li:last-child{border-bottom:0}
+.hc-list .t{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;font-size:14.5px;min-width:76px}
+.hc-list .n b{display:block;font-weight:650;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.hc-list .n span{font-size:13px;color:var(--text-3)}
+.hc-open{list-style:none;margin:var(--s4) 0 0;padding:var(--s3) var(--s4);background:var(--gray-50);border:1px solid var(--border);border-radius:var(--r-sm);display:grid;gap:6px;font-size:14px}
+.hc-open li{display:flex;justify-content:space-between;gap:12px}
+.hc-open b{color:var(--green)}
+.hc-open b.closed{color:var(--text-3)}
+.hc-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border);flex-wrap:wrap}
 .photo{position:relative;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:var(--gray-100);border:1px solid var(--border)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .photo-ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--text-3);background:linear-gradient(180deg,#F3F5F8,#E9EDF2)}
@@ -508,15 +522,26 @@ body.typing .mbar{display:none}
         <div class="fact"><dt data-i18n="f_beds">Inpatient</dt><dd data-i18n="f_beds_v">20 beds · 5 private suites</dd></div>
       </dl>
     </div>
-    <figure class="photo" style="margin:0" id="hero-photo">
-      <!-- Replace with the approved photo: set CONFIG.heroPhoto below -->
-      <div class="photo-ph" aria-hidden="true">
-        <div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M10 10h4M12 8v4"/></svg>
+    <div id="hero-side">
+      <!-- When CONFIG.heroPhoto is set, the approved photo replaces this panel -->
+      <aside class="card hero-card" id="hero-card" aria-labelledby="hc-h">
+        <div class="hc-head">
+          <div><h2 class="h3" id="hc-h" data-i18n="hc_h">Today at Esens</h2><p class="small muted" id="hc-date" style="margin:2px 0 0"></p></div>
+          <span class="badge b-green" data-i18n="open_247">Open 24×7</span>
         </div>
-      </div>
-      <figcaption class="photo-cap"><b data-i18n="photo_cap_t">Esens Hospital</b><span data-i18n="photo_cap">Near New Bus Stand, Mathamangalam (M.M. Bazar), Kannur 670306</span></figcaption>
-    </figure>
+        <div class="hc-label overline" id="hc-label"></div>
+        <ul class="hc-list" id="hc-list"></ul>
+        <ul class="hc-open">
+          <li><span data-i18n="cas_name">Casualty & Emergency</span><b data-i18n="hc_247">24×7</b></li>
+          <li><span data-i18n="diag_name">Lab · X-ray · Pharmacy</span><b data-i18n="hc_247">24×7</b></li>
+          <li><span data-i18n="physio_name">Physiotherapy</span><b id="hc-physio"></b></li>
+        </ul>
+        <div class="hc-foot">
+          <div class="small"><b data-i18n="photo_cap_t">Esens Hospital</b><br><span class="muted" data-i18n="hc_addr">Near New Bus Stand, Mathamangalam</span></div>
+          <a class="btn btn-secondary btn-sm maps-link" href="#" data-i18n="directions">Get Directions</a>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -901,7 +926,7 @@ const ML={
  hero_sub:"കാഷ്വാലിറ്റി, ലാബ്, ഡിജിറ്റൽ എക്സ്-റേ, ഫാർമസി എന്നിവ രാവും പകലും പ്രവർത്തിക്കുന്നു. സ്പെഷ്യലിസ്റ്റ് ഡോക്ടർമാർ ദിവസവും; മംഗലാപുരം KMC, ഇന്ത്യാന ഹോസ്പിറ്റൽ എന്നിവിടങ്ങളിൽ നിന്ന് സന്ദർശക ഡോക്ടർമാരും.",
  f_where:"സ്ഥലം",f_where_v:"ന്യൂ ബസ് സ്റ്റാൻഡിന് സമീപം, മാതമംഗലം",f_open:"പ്രവർത്തന സമയം",f_open_v:"24 മണിക്കൂറും, വർഷം മുഴുവൻ",f_beds:"കിടത്തിച്ചികിത്സ",f_beds_v:"20 കിടക്കകൾ · 5 പ്രൈവറ്റ് സ്യൂട്ടുകൾ",
  photo_cap_t:"എസെൻസ് ഹോസ്പിറ്റൽ",photo_cap:"ന്യൂ ബസ് സ്റ്റാൻഡിന് സമീപം, മാതമംഗലം (എം.എം. ബസാർ), കണ്ണൂർ 670306",
- today_h:"ഇന്നത്തെ ഒ.പി.",view_sched:"ഒ.പി. സമയക്രമം കാണുക",cas_name:"കാഷ്വാലിറ്റി & അത്യാഹിതം",cas_sub:"ഡോക്ടറും നഴ്സുമാരും ഡ്യൂട്ടിയിൽ",open_247:"24×7 തുറന്നിരിക്കുന്നു",
+ today_h:"ഇന്നത്തെ ഒ.പി.",hc_h:"ഇന്ന് എസെൻസിൽ",hc_247:"24×7",hc_addr:"ന്യൂ ബസ് സ്റ്റാൻഡിന് സമീപം, മാതമംഗലം",view_sched:"ഒ.പി. സമയക്രമം കാണുക",cas_name:"കാഷ്വാലിറ്റി & അത്യാഹിതം",cas_sub:"ഡോക്ടറും നഴ്സുമാരും ഡ്യൂട്ടിയിൽ",open_247:"24×7 തുറന്നിരിക്കുന്നു",
  diag_name:"ലാബ് · എക്സ്-റേ · ഫാർമസി",diag_sub:"രാത്രിയിലും ലഭ്യം",physio_name:"ഫിസിയോതെറാപ്പി",
  today_note:"അവധി ദിവസങ്ങളിലോ പെട്ടെന്നോ സമയം മാറാം. യാത്രയ്ക്ക് മുമ്പ് റിസപ്ഷനിൽ വിളിച്ച് ഉറപ്പാക്കുക.",
  doc_h:"ഡോക്ടർമാർ",doc_sub:"സ്ഥിരം ഡോക്ടർമാരും മംഗലാപുരം KMC, ഇന്ത്യാന ഹോസ്പിറ്റൽ എന്നിവിടങ്ങളിൽ നിന്നുള്ള സന്ദർശക ഡോക്ടർമാരും.",
@@ -1027,6 +1052,20 @@ function opdRows(list,d,isToday){
       <div class="c-act">${cancelled?"":`<a class="btn btn-secondary btn-sm" href="#book" ${s.doc.combined?`data-book-dept="${s.doc.dept[0]}"`:`data-book-doc="${esc(s.doc.name)}"`} data-book-date="${iso(d)}">${L("Book","ബുക്ക് ചെയ്യുക")}<span class="sr-only"> ${esc(s.doc.name)}</span></a>`}</div>
     </div>`;}).join("");
 }
+function renderHeroCard(){
+  if(!$("#hero-card"))return;
+  const now=nowIST(),cur=now.getHours()*60+now.getMinutes();
+  $("#hc-date").textContent=now.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
+  let items=sessionsOn(now).filter(s=>!(s.change&&s.change.cancelled)&&mins(s.to)>cur).map(s=>({s,d:now,i:0}));
+  let label=L("Coming up today","ഇന്ന് ഇനി");
+  if(!items.length){const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);items=sessionsOn(t).filter(s=>!(s.change&&s.change.cancelled)).map(s=>({s,d:t,i:1}));label=L("Tomorrow's OPD","നാളത്തെ ഒ.പി.")+" · "+fmtDate(t);}
+  $("#hc-label").textContent=label;
+  $("#hc-list").innerHTML=items.length?items.slice(0,4).map(({s,i})=>{
+    const live=i===0&&cur>=mins(s.from);
+    return `<li><span class="t">${fmt12(s.from)}</span><span class="n"><b>${esc(s.doc.combined?deptName(s.doc.dept[0])+" OPD":s.doc.name)}</b><span>${s.doc.combined?esc(s.doc.name):s.doc.dept.map(deptName).join(" · ")}</span></span>${live?`<span class="badge b-green">${L("Now","ഇപ്പോൾ")}</span>`:`<span class="small muted">${L("till","വരെ")} ${fmt12(s.to)}</span>`}</li>`;}).join("")+(items.length>4?`<li><a href="#today" class="small" style="font-weight:600">${L(`+${items.length-4} more — view OPD`,`+${items.length-4} കൂടി — ഒ.പി. കാണുക`)}</a></li>`:"")
+    :`<li><span class="n"><b>${L("No specialist OPD scheduled","സ്പെഷ്യലിസ്റ്റ് ഒ.പി. ഇല്ല")}</b><span>${L("Casualty is open 24×7","കാഷ്വാലിറ്റി 24×7")}</span></span></li>`;
+  const open=cur>=600&&cur<1020,p=$("#hc-physio");p.textContent=open?L("Open now · till 5 PM","ഇപ്പോൾ തുറന്നിരിക്കുന്നു"):L("10 AM – 5 PM","10 AM – 5 PM");p.className=open?"":"closed";
+}
 function renderToday(){
   const now=nowIST(),cur=now.getHours()*60+now.getMinutes();
   $("#today-date").textContent=now.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -1117,7 +1156,7 @@ function bindLinks(){
   $$(".maps-link").forEach(a=>{a.href=CONFIG.mapsUrl;a.target="_blank";a.rel="noopener";});
   $$(".reviews-link").forEach(a=>{a.href=CONFIG.reviewsUrl;a.target="_blank";a.rel="noopener";});
 }
-function renderAll(){renderToday();renderSchedule();renderDoctors();renderDepts();renderFinder();renderServices();renderBookSelects();bindLinks();}
+function renderAll(){renderHeroCard();renderToday();renderSchedule();renderDoctors();renderDepts();renderFinder();renderServices();renderBookSelects();bindLinks();}
 
 /* ===================== MODALS ===================== */
 let lastFocus=null;
@@ -1271,12 +1310,12 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElem
   $("#yr").textContent=new Date().getFullYear();
   $("#b-date").min=iso(nowIST());
   if(CONFIG.googleRating){const r=$("#g-rating");r.hidden=false;r.innerHTML=`<a class="reviews-link" href="${CONFIG.reviewsUrl}" style="color:var(--text-2);text-decoration:none"><span aria-hidden="true" style="color:#B54708">★</span> <b style="color:var(--text)">${CONFIG.googleRating.stars}</b> on Google · <span style="text-decoration:underline">${CONFIG.googleRating.count} reviews</span></a>`;bindLinks();}
-  if(CONFIG.heroPhoto){$("#hero-photo").insertAdjacentHTML("afterbegin",`<img src="${esc(CONFIG.heroPhoto)}" alt="Entrance of Esens Hospital, Mathamangalam">`);$("#hero-photo .photo-ph").remove();}
+  if(CONFIG.heroPhoto){$("#hero-side").innerHTML=`<figure class="photo" style="margin:0"><img src="${esc(CONFIG.heroPhoto)}" alt="Entrance of Esens Hospital, Mathamangalam"><figcaption class="photo-cap"><b>Esens Hospital</b>Near New Bus Stand, Mathamangalam (M.M. Bazar), Kannur 670306</figcaption></figure>`;}
   let embedded=true;try{embedded=window.self!==window.top;}catch(e){}
   if(!embedded&&CONFIG.mapsEmbed){const i=document.createElement("iframe");i.src=CONFIG.mapsEmbed;i.loading="lazy";i.title="Map showing Esens Hospital";i.referrerPolicy="no-referrer-when-downgrade";$("#map").appendChild(i);}
   let saved="en";try{saved=localStorage.getItem("esens-lang")||"en";}catch(e){}
   applyLang(saved);
-  setInterval(renderToday,60000);
+  setInterval(()=>{renderToday();renderHeroCard();},60000);
 })();
 </script>
 </body>
