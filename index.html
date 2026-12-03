@@ -822,7 +822,7 @@ const DEPTS=[
  {id:"ent",paused:true,en:"ENT",ml:"ഇ.എൻ.ടി",d:"",treats:[]},
  {id:"nephro",en:"Nephrology",ml:"നെഫ്രോളജി",meta:"KMC Mangalore · selected dates",d:"Kidney diseases, kidney stones and kidney-related blood pressure.",treats:["Kidney diseases","Hypertension","Kidney stones","Urinary tract infections","Chronic kidney disease"]},
  {id:"endo",en:"Endocrinology & Diabetology",ml:"എൻഡോക്രൈനോളജി & ഡയബറ്റോളജി",meta:"KMC Mangalore · selected dates",d:"Diabetes, thyroid, PCOD and other hormone conditions.",treats:["Diabetes","Thyroid disorders","PCOD","Hormonal disorders"]},
- {id:"gastro",en:"Gastroenterology",ml:"ഗ്യാസ്ട്രോഎന്ററോളജി",meta:"KMC Mangalore · selected dates",d:"Stomach, intestine and digestive conditions.",treats:["Digestive disorders","Abdominal pain","Acidity and heartburn","Bloating","Constipation","Intestinal disorders"]},
+ {id:"gastro",en:"Gastroenterology",ml:"ഗ്യാസ്ട്രോഎന്ററോളജി",meta:"KMC Mangalore · twice a month",d:"Stomach, intestine and digestive conditions.",treats:["Digestive disorders","Abdominal pain","Acidity and heartburn","Bloating","Constipation","Intestinal disorders"]},
  {id:"onco",en:"Oncology",ml:"ഓങ്കോളജി",meta:"Visiting specialist · selected dates",d:"Consultations for breast, gastrointestinal, head and neck, thyroid and other solid tumours.",treats:["Breast diseases","Gastrointestinal cancers","Head and neck cancers","Thyroid diseases","Gynaecological tumours","Other solid tumours"]},
  {id:"physio",service:true,en:"Physiotherapy",ml:"ഫിസിയോതെറാപ്പി",meta:"Every day · 10 AM – 5 PM",d:"Recovery after injury, joint and back pain, and rehabilitation.",treats:["Back and neck pain","Recovery after fractures","Joint stiffness","Rehabilitation"]}
 ];
@@ -844,7 +844,7 @@ const ALL_DOCTORS=[
  {name:"Dr. Shaheer V. K.",dept:["neuro"],qual:"MBBS, MD (General Medicine), DrNB (Neurology)",title:"Consultant Neurologist",type:"visiting",from:"Indiana Hospital, Mangalore",monthly:{rule:"firstSunday",from:"07:30",to:"13:00"}},
  {name:"Dr. Mayoor Vasanth Prabhu",dept:["nephro"],qual:"MD, DNB (Nephrology), FASN",title:"Consultant Nephrologist",type:"visiting",from:"KMC, Mangalore"},
  {name:"Dr. Shrinath P. Shetty",dept:["endo"],qual:"MD, DM",title:"Consultant Endocrinologist",type:"visiting",from:"KMC, Mangalore"},
- {name:"Dr. Anurag Shetty",dept:["gastro"],qual:"MD (Medicine), DM (Gastroenterology)",title:"Consultant Gastroenterologist",type:"visiting",from:"KMC, Mangalore"},
+ {name:"Dr. Anurag Shetty",dept:["gastro"],qual:"MD (Medicine), DM (Gastroenterology)",title:"Consultant Gastroenterologist",type:"visiting",from:"KMC, Mangalore",freq:["Twice a month — call reception for dates","മാസത്തിൽ രണ്ടുതവണ — തീയതിക്ക് റിസപ്ഷനിൽ വിളിക്കുക"]},
  {name:"Dr. Karthik K. S.",dept:["onco"],title:"Consultant Oncology Specialist",type:"visiting"}
 ];
 const DOCTORS=ALL_DOCTORS.filter(d=>d.dept.some(isActive)).map(d=>({...d,dept:d.dept.filter(isActive)}));
@@ -960,6 +960,7 @@ function hoursText(doc){
   if(doc.deptSlots){const x=DEPT_SCHEDULE[doc.deptSlots];return `${daysText(x.days)} · ${fmt12(x.from)} – ${fmt12(x.to)}<div class="xs muted" style="font-weight:500">${L("Department OPD — call to check who is consulting","വിഭാഗം ഒ.പി. — ഏത് ഡോക്ടർ എന്ന് വിളിച്ച് ചോദിക്കുക")}</div>`;}
   if(doc.slots&&doc.slots.length) return doc.slots.map(s=>`${daysText(s.days)} · ${fmt12(s.from)} – ${fmt12(s.to)}`).join("<br>");
   if(doc.monthly) return `${L("First Sunday of every month","എല്ലാ മാസവും ആദ്യ ഞായർ")} · ${fmt12(doc.monthly.from)} – ${fmt12(doc.monthly.to)}`;
+  if(doc.freq) return esc(L(doc.freq[0],doc.freq[1]));
   if(doc.note) return esc(L(doc.note,"24×7 കാഷ്വാലിറ്റി — വിളിച്ച് ഉറപ്പാക്കുക"));
   if(doc.type==="visiting") return L("Selected dates — call reception","നിശ്ചിത തീയതികൾ — റിസപ്ഷനിൽ വിളിക്കുക");
   return L("Call reception for OPD timings","ഒ.പി. സമയത്തിന് റിസപ്ഷനിൽ വിളിക്കുക");
