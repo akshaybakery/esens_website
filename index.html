@@ -844,7 +844,9 @@ const ALL_DOCTORS=[
  {name:"Dr. Shaheer V. K.",dept:["neuro"],qual:"MBBS, MD (General Medicine), DrNB (Neurology)",title:"Consultant Neurologist",type:"visiting",from:"Indiana Hospital, Mangalore",monthly:{rule:"firstSunday",from:"07:30",to:"13:00"}},
  {name:"Dr. Mayoor Vasanth Prabhu",dept:["nephro"],qual:"MD, DNB (Nephrology), FASN",title:"Consultant Nephrologist",type:"visiting",from:"KMC, Mangalore"},
  {name:"Dr. Shrinath P. Shetty",dept:["endo"],qual:"MD, DM",title:"Consultant Endocrinologist",type:"visiting",from:"KMC, Mangalore"},
- {name:"Dr. Anurag Shetty",dept:["gastro"],qual:"MD (Medicine), DM (Gastroenterology)",title:"Consultant Gastroenterologist",type:"visiting",from:"KMC, Mangalore",freq:["Twice a month — call reception for dates","മാസത്തിൽ രണ്ടുതവണ — തീയതിക്ക് റിസപ്ഷനിൽ വിളിക്കുക"]},
+ {name:"Dr. Anurag Shetty",dept:["gastro"],qual:"MD (Medicine), DM (Gastroenterology)",title:"Consultant Gastroenterologist",type:"visiting",from:"KMC, Mangalore",freq:["Twice a month — call reception for dates","മാസത്തിൽ രണ്ടുതവണ — തീയതിക്ക് റിസപ്ഷനിൽ വിളിക്കുക"],
+  // Confirmed visiting-clinic dates (YYYY-MM-DD). Add each new date here; past dates are ignored.
+  dates:[{date:"2026-12-06",from:"13:30",to:"14:30"}]},
  {name:"Dr. Karthik K. S.",dept:["onco"],title:"Consultant Oncology Specialist",type:"visiting"}
 ];
 const DOCTORS=ALL_DOCTORS.filter(d=>d.dept.some(isActive)).map(d=>({...d,dept:d.dept.filter(isActive)}));
@@ -960,6 +962,8 @@ function hoursText(doc){
   if(doc.deptSlots){const x=DEPT_SCHEDULE[doc.deptSlots];return `${daysText(x.days)} · ${fmt12(x.from)} – ${fmt12(x.to)}<div class="xs muted" style="font-weight:500">${L("Department OPD — call to check who is consulting","വിഭാഗം ഒ.പി. — ഏത് ഡോക്ടർ എന്ന് വിളിച്ച് ചോദിക്കുക")}</div>`;}
   if(doc.slots&&doc.slots.length) return doc.slots.map(s=>`${daysText(s.days)} · ${fmt12(s.from)} – ${fmt12(s.to)}`).join("<br>");
   if(doc.monthly) return `${L("First Sunday of every month","എല്ലാ മാസവും ആദ്യ ഞായർ")} · ${fmt12(doc.monthly.from)} – ${fmt12(doc.monthly.to)}`;
+  const up=(doc.dates||[]).filter(x=>x.date>=iso(nowIST())).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(up) return `${L("Next clinic","അടുത്ത ക്ലിനിക്")}: ${fmtDate(new Date(up.date+"T00:00"))} · ${fmt12(up.from)} – ${fmt12(up.to)}${doc.freq?`<div class="xs muted" style="font-weight:500">${esc(L(doc.freq[0].split(" — ")[0],doc.freq[1].split(" — ")[0]))}</div>`:""}`;
   if(doc.freq) return esc(L(doc.freq[0],doc.freq[1]));
   if(doc.note) return esc(L(doc.note,"24×7 കാഷ്വാലിറ്റി — വിളിച്ച് ഉറപ്പാക്കുക"));
   if(doc.type==="visiting") return L("Selected dates — call reception","നിശ്ചിത തീയതികൾ — റിസപ്ഷനിൽ വിളിക്കുക");
@@ -972,6 +976,7 @@ function sessionsOn(d){
     const add=(from,to)=>{const ch=changeFor(doc,d);out.push({doc,from:ch&&ch.from||from,to:ch&&ch.to||to,change:ch});};
     (doc.slots||[]).forEach(s=>{if(s.days.includes(dow))add(s.from,s.to);});
     if(doc.monthly&&isFirstSunday(d))add(doc.monthly.from,doc.monthly.to);
+    (doc.dates||[]).forEach(x=>{if(x.date===iso(d))add(x.from,x.to);});
   });
   Object.entries(DEPT_SCHEDULE).forEach(([id,x])=>{
     if(!isActive(id)||!x.days.includes(dow))return;
@@ -1061,6 +1066,8 @@ function renderDoctors(){
 function renderDepts(){
   $("#dept-grid").innerHTML=ACTIVE_DEPTS.filter(d=>!d.service).map(d=>{
     let meta=d.meta||"";
+    const dd=DOCTORS.filter(x=>x.dept.includes(d.id)&&x.dates).flatMap(x=>x.dates).filter(x=>x.date>=iso(nowIST())).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    if(dd) meta=L(`KMC Mangalore · next ${fmtDate(new Date(dd.date+"T00:00"))}, ${fmt12(dd.from)}`,`KMC മംഗലാപുരം · അടുത്തത് ${fmtDate(new Date(dd.date+"T00:00"))}`);
     if(d.id==="neuro"){const n=nextFirstSunday(nowIST());meta=L(`First Sunday monthly · next ${fmtDate(n)}`,`എല്ലാ മാസവും ആദ്യ ഞായർ · അടുത്തത് ${fmtDate(n)}`);}
     return `<button class="dept" type="button" data-dept="${d.id}"><span class="h4">${esc(deptName(d.id))}</span><p>${esc(d.d)}</p>${meta?`<span class="meta">${esc(meta)}</span>`:""}</button>`;}).join("");
   $("#foot-depts").innerHTML=ACTIVE_DEPTS.filter(d=>!d.service).slice(0,6).map(d=>`<li><a href="#" data-dept="${d.id}">${esc(deptName(d.id))}</a></li>`).join("")+`<li><a href="#departments">${L("All departments","എല്ലാ വിഭാഗങ്ങളും")}</a></li>`;
@@ -1098,6 +1105,7 @@ function dateOk(doc,v){
   if(!doc||!v)return true;
   const[y,m,dd]=v.split("-").map(Number),d=new Date(y,m-1,dd);
   const ch=changeFor(doc,d); if(ch&&ch.cancelled) return false;
+  if(doc.dates&&doc.dates.length) return doc.dates.some(x=>x.date===v);
   if(doc.deptSlots) return DEPT_SCHEDULE[doc.deptSlots].days.includes(d.getDay());
   if(doc.slots&&doc.slots.length) return doc.slots.some(s=>s.days.includes(d.getDay()));
   if(doc.monthly) return isFirstSunday(d);
@@ -1162,7 +1170,7 @@ async function onBook(e){
   let de="";
   if(date){const t=nowIST();t.setHours(0,0,0,0);const[y,m,dd]=date.split("-").map(Number);
     if(new Date(y,m-1,dd)<t) de=L("Choose today or a later date","ഇന്നോ പിന്നീടോ ഉള്ള തീയതി തിരഞ്ഞെടുക്കുക");
-    else if(!dateOk(docByName(doctor),date)) de=L(`${doctor} does not consult on that date. See the consulting days above.`,"ഈ തീയതിയിൽ ഡോക്ടർ ലഭ്യമല്ല.");}
+    else if(!dateOk(docByName(doctor),date)) de=L(`${doctor} does not consult on that date. ${docByName(doctor).dates?"Choose a confirmed clinic date shown above, or call reception for other dates.":"See the consulting days above."}`,"ഈ തീയതിയിൽ ഡോക്ടർ ലഭ്യമല്ല.");}
   ok=setErr("b-date",de)&&ok;
   ok=setErr("b-consent",f.consent.checked?"":ERR.consent())&&ok;
   if(!ok){focusFirstError(f);return;}
@@ -1251,7 +1259,7 @@ $("#doc-search").addEventListener("input",e=>{docQ=e.target.value;renderDoctors(
 $("#doc-dept").addEventListener("change",e=>{docDept=e.target.value;renderDoctors();});
 $("#b-dept").addEventListener("change",()=>{renderBookDocs();setErr("b-dept","");});
 $("#b-doc").addEventListener("change",()=>{dateHint();setErr("b-date","");});
-$("#b-date").addEventListener("change",()=>{const d=docByName($("#b-doc").value),v=$("#b-date").value;setErr("b-date",dateOk(d,v)?"":L(`${d.name} does not consult on that date. See the consulting days above.`,"ഈ തീയതിയിൽ ഡോക്ടർ ലഭ്യമല്ല."));});
+$("#b-date").addEventListener("change",()=>{const d=docByName($("#b-doc").value),v=$("#b-date").value;setErr("b-date",dateOk(d,v)?"":L(`${d.name} does not consult on that date. ${d.dates?"Choose a confirmed clinic date shown above, or call reception for other dates.":"See the consulting days above."}`,"ഈ തീയതിയിൽ ഡോക്ടർ ലഭ്യമല്ല."));});
 $("#book-form").addEventListener("submit",onBook);
 $("#lead-form").addEventListener("submit",onLead);
 // keep the mobile action bar out of the way while typing
