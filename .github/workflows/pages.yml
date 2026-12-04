@@ -3,6 +3,8 @@ name: Deploy Esens website to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,21 +22,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Prepare site folder (public files only)
         run: |
           mkdir _site
-          cp -r index.html 404.html robots.txt sitemap.xml og-image.jpg photos services _site/
+          cp -r index.html 404.html robots.txt sitemap.xml og-image.jpg photos services about-us contact-us treatments _site/
           touch _site/.nojekyll
+      - name: Validate SEO and browser rendering
+        env:
+          SEO_BROWSER: '1'
+        run: python3 scripts/check_seo.py _site
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload site
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     environment:
       name: github-pages
