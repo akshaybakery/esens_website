@@ -798,15 +798,15 @@ body.typing .mbar{display:none}
     </div>
     <h2 class="h2" style="margin:var(--s7) 0 var(--s3)" id="faq" data-i18n="faq_h">Common questions</h2>
     <div class="faq">
-      <details><summary>Is Esens Hospital open 24 hours?</summary><p>Yes. Casualty is open 24 hours a day, all 365 days, with a doctor and nurses on duty. The laboratory, digital X-ray and pharmacy are also available through the night.</p></details>
-      <details><summary>Where is Esens Hospital?</summary><p>Near the New Bus Stand, Mathamangalam (M.M. Bazar), Kannur, Kerala 670306.</p></details>
-      <details><summary>When is the paediatrician available?</summary><p>Monday to Saturday: Dr. Swetha U. K. from 9:00 to 11:00 AM and Dr. Afsal Ameen V. P. from 4:30 to 7:00 PM. The paediatrics department also offers vaccination, growth monitoring, nutritional guidance and newborn care.</p></details>
-      <details><summary>When is the General Medicine OPD?</summary><p>Tuesday, Thursday, Saturday and Sunday, 4:00 to 6:00 PM, with consultant physicians Dr. S. J. Gopu and Dr. Yasin Jawahar.</p></details>
-      <details><summary>When does the orthopaedic specialist consult?</summary><p>Dr. Gerard Savio consults on Mondays and Fridays, 6:00 to 7:30 PM.</p></details>
-      <details><summary>When does the neurologist visit?</summary><p>Dr. Shaheer V. K. from Indiana Hospital, Mangalore consults on the first Sunday of every month, 7:30 AM to 1:00 PM.</p></details>
-      <details><summary>Do specialists from Mangalore visit?</summary><p>Yes. Visiting consultants hold clinics in neurology, nephrology, endocrinology & diabetology, gastroenterology and oncology. Call reception for the next date.</p></details>
-      <details><summary>Is my online request a confirmed appointment?</summary><p>No. An online request gives you a reference number. Your appointment is confirmed when reception calls or WhatsApps you with the time.</p></details>
-      <details><summary>Do you have inpatient rooms?</summary><p>Yes — 20 beds, including general wards and five private suites. Call reception to arrange admission.</p></details>
+      <details><summary data-i18n="faq1q">Is Esens Hospital open 24 hours?</summary><p data-i18n="faq1a">Yes. Casualty is open 24 hours a day, all 365 days, with a doctor and nurses on duty. The laboratory, digital X-ray and pharmacy are also available through the night.</p></details>
+      <details><summary data-i18n="faq2q">Where is Esens Hospital?</summary><p data-i18n="faq2a">Near the New Bus Stand, Mathamangalam (M.M. Bazar), Kannur, Kerala 670306.</p></details>
+      <details><summary data-i18n="faq3q">When is the paediatrician available?</summary><p data-i18n="faq3a">Monday to Saturday: Dr. Swetha U. K. from 9:00 to 11:00 AM and Dr. Afsal Ameen V. P. from 4:30 to 7:00 PM. The paediatrics department also offers vaccination, growth monitoring, nutritional guidance and newborn care.</p></details>
+      <details><summary data-i18n="faq4q">When is the General Medicine OPD?</summary><p data-i18n="faq4a">Tuesday, Thursday, Saturday and Sunday, 4:00 to 6:00 PM, with consultant physicians Dr. S. J. Gopu and Dr. Yasin Jawahar.</p></details>
+      <details><summary data-i18n="faq5q">When does the orthopaedic specialist consult?</summary><p data-i18n="faq5a">Dr. Gerard Savio consults on Mondays and Fridays, 6:00 to 7:30 PM.</p></details>
+      <details><summary data-i18n="faq6q">When does the neurologist visit?</summary><p data-i18n="faq6a">Dr. Shaheer V. K. from Indiana Hospital, Mangalore consults on the first Sunday of every month, 7:30 AM to 1:00 PM.</p></details>
+      <details><summary data-i18n="faq7q">Do specialists from Mangalore visit?</summary><p data-i18n="faq7a">Yes. Visiting consultants hold clinics in neurology, nephrology, endocrinology & diabetology, gastroenterology and oncology. Call reception for the next date.</p></details>
+      <details><summary data-i18n="faq8q">Is my online request a confirmed appointment?</summary><p data-i18n="faq8a">No. An online request gives you a reference number. Your appointment is confirmed when reception calls or WhatsApps you with the time.</p></details>
+      <details><summary data-i18n="faq9q">Do you have inpatient rooms?</summary><p data-i18n="faq9a">Yes — 20 beds, including general wards and five private suites. Call reception to arrange admission.</p></details>
     </div>
   </div>
 </section>
@@ -818,7 +818,7 @@ body.typing .mbar{display:none}
     <div class="contact-grid">
       <div class="card card-pad contact">
         <dl>
-          <div><dt data-i18n="c_addr">Address</dt><dd>Esens Hospital, Near New Bus Stand,<br>Cheruthazham – Kuttur – Peringome Road,<br>Mathamangalam (M.M. Bazar), Kannur, Kerala 670306<br><span class="small muted">Plus code: 48Q2+GV9 Mathamangalam</span></dd></div>
+          <div><dt data-i18n="c_addr">Address</dt><dd><span data-i18n-html="c_addr_v">Esens Hospital, Near New Bus Stand,<br>Cheruthazham – Kuttur – Peringome Road,<br>Mathamangalam (M.M. Bazar), Kannur, Kerala 670306</span><br><span class="small muted">Plus code: 48Q2+GV9 Mathamangalam</span></dd></div>
           <div><dt data-i18n="c_phone">Phone & WhatsApp</dt><dd><a href="tel:+916235769975" style="font-weight:600">+91 62357 69975</a></dd></div>
           <div><dt data-i18n="c_land">Landline</dt><dd><a href="tel:+914985217056" style="font-weight:600">04985 217056</a></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/esens_hospital/" target="_blank" rel="noopener">@esens_hospital</a></dd></div>
@@ -912,6 +912,26 @@ const DEPTS=[
  {id:"physio",service:true,en:"Physiotherapy",ml:"ഫിസിയോതെറാപ്പി",meta:"Every day · 10 AM – 5 PM",d:"Recovery after injury, joint and back pain, and rehabilitation.",treats:["Back and neck pain","Recovery after fractures","Joint stiffness","Rehabilitation"]}
 ];
 const DEPT=Object.fromEntries(DEPTS.map(d=>[d.id,d]));
+// Malayalam text for departments, designations and services
+const DEPT_ML={
+ casualty:{d:"പരിക്കുകൾ, പെട്ടെന്നുള്ള അസുഖങ്ങൾ, അടിയന്തര സാഹചര്യങ്ങൾ എന്നിവയ്ക്കായി രാവും പകലും കാഷ്വാലിറ്റി മെഡിക്കൽ ഓഫീസറും നഴ്സുമാരും.",meta:"24×7 തുറന്നിരിക്കുന്നു",treats:["അപകടങ്ങളും പരിക്കുകളും","കടുത്ത പനിയും പെട്ടെന്നുള്ള അസുഖങ്ങളും","ശ്വാസതടസ്സം","നെഞ്ചുവേദന (പ്രാഥമിക ചികിത്സയും റഫറലും)"]},
+ gm:{d:"പനി, അണുബാധ, രക്തസമ്മർദ്ദം, പ്രമേഹം തുടങ്ങിയ മുതിർന്നവരുടെ അസുഖങ്ങൾക്ക് കൺസൾട്ടന്റ് ഫിസിഷ്യൻമാർ.",meta:"ചൊവ്വ, വ്യാഴം, ശനി, ഞായർ · 4–6 PM",treats:["പനിയും അണുബാധകളും","രക്തസമ്മർദ്ദം","പ്രമേഹം","ആസ്ത്മയും നീണ്ടുനിൽക്കുന്ന ചുമയും"]},
+ paed:{d:"ശിശുക്കൾക്കും കുട്ടികൾക്കും കൗമാരക്കാർക്കുമായി രണ്ട് കൺസൾട്ടന്റ് പീഡിയാട്രീഷ്യൻമാർ.",meta:"തിങ്കൾ–ശനി, രാവിലെയും വൈകിട്ടും",treats:["കുത്തിവെപ്പ്","വളർച്ചാ നിരീക്ഷണം","പോഷകാഹാര നിർദേശങ്ങൾ","നവജാതശിശു പരിചരണം"]},
+ ortho:{d:"എല്ല്, സന്ധി, നട്ടെല്ല് പ്രശ്നങ്ങളും കായിക പരിക്കുകളും.",meta:"തിങ്കൾ & വെള്ളി · 6–7:30 PM",treats:["സന്ധി മാറ്റിവെക്കൽ","കായിക പരിക്കുകൾ","നട്ടെല്ല് സംബന്ധമായ പ്രശ്നങ്ങൾ","ഒടിവുകൾ","സന്ധിവേദന","നടുവേദനയും കഴുത്തുവേദനയും","ആർത്രൈറ്റിസ്"]},
+ neuro:{d:"തലച്ചോർ, നട്ടെല്ല്, നാഡി സംബന്ധമായ അസുഖങ്ങൾ — മംഗലാപുരം ഇന്ത്യാന ഹോസ്പിറ്റലിൽ നിന്നുള്ള ന്യൂറോളജിസ്റ്റ്.",treats:["തലവേദനയും മൈഗ്രേനും","അപസ്മാരം","സ്ട്രോക്ക് ഫോളോ-അപ്പ്","മരവിപ്പും ബലക്ഷയവും"]},
+ nephro:{d:"വൃക്കരോഗങ്ങൾ, വൃക്കയിലെ കല്ല്, വൃക്കയുമായി ബന്ധപ്പെട്ട രക്തസമ്മർദ്ദം.",meta:"KMC മംഗലാപുരം · നിശ്ചിത തീയതികൾ",treats:["വൃക്കരോഗങ്ങൾ","രക്തസമ്മർദ്ദം","വൃക്കയിലെ കല്ല്","മൂത്രാശയ അണുബാധ","ദീർഘകാല വൃക്കരോഗം"]},
+ endo:{d:"പ്രമേഹം, തൈറോയ്ഡ്, പിസിഒഡി, മറ്റ് ഹോർമോൺ പ്രശ്നങ്ങൾ.",meta:"KMC മംഗലാപുരം · നിശ്ചിത തീയതികൾ",treats:["പ്രമേഹം","തൈറോയ്ഡ് രോഗങ്ങൾ","പിസിഒഡി","ഹോർമോൺ തകരാറുകൾ"]},
+ gastro:{d:"വയർ, കുടൽ, ദഹന സംബന്ധമായ അസുഖങ്ങൾ.",meta:"KMC മംഗലാപുരം · മാസത്തിൽ രണ്ടുതവണ",treats:["ദഹന പ്രശ്നങ്ങൾ","വയറുവേദന","അസിഡിറ്റിയും നെഞ്ചെരിച്ചിലും","വയർ വീർക്കൽ","മലബന്ധം","കുടൽ രോഗങ്ങൾ"]},
+ onco:{d:"സ്തനം, ദഹനനാളം, തലയും കഴുത്തും, തൈറോയ്ഡ് എന്നിവിടങ്ങളിലെ മുഴകൾക്കും മറ്റ് സോളിഡ് ട്യൂമറുകൾക്കും കൺസൾട്ടേഷൻ.",meta:"സന്ദർശക സ്പെഷ്യലിസ്റ്റ് · നിശ്ചിത തീയതികൾ",treats:["സ്തന രോഗങ്ങൾ","ദഹനനാളത്തിലെ കാൻസറുകൾ","തലയിലെയും കഴുത്തിലെയും കാൻസറുകൾ","തൈറോയ്ഡ് രോഗങ്ങൾ","ഗർഭാശയ സംബന്ധമായ മുഴകൾ","മറ്റ് സോളിഡ് ട്യൂമറുകൾ"]},
+ physio:{d:"പരിക്കിന് ശേഷമുള്ള വീണ്ടെടുക്കൽ, സന്ധി–നടുവേദന, പുനരധിവാസം.",meta:"എല്ലാ ദിവസവും · 10 AM – 5 PM",treats:["നടുവേദനയും കഴുത്തുവേദനയും","ഒടിവിന് ശേഷമുള്ള വീണ്ടെടുക്കൽ","സന്ധികളുടെ മുറുക്കം","പുനരധിവാസം"]}
+};
+const TITLE_ML={"Casualty Medical Officer":"കാഷ്വാലിറ്റി മെഡിക്കൽ ഓഫീസർ","Consultant Physician":"കൺസൾട്ടന്റ് ഫിസിഷ്യൻ","Consultant Paediatrician":"കൺസൾട്ടന്റ് പീഡിയാട്രീഷ്യൻ","Consultant Orthopaedic Specialist":"കൺസൾട്ടന്റ് ഓർത്തോപീഡിക് സ്പെഷ്യലിസ്റ്റ്","Consultant Neurologist":"കൺസൾട്ടന്റ് ന്യൂറോളജിസ്റ്റ്","Consultant Nephrologist":"കൺസൾട്ടന്റ് നെഫ്രോളജിസ്റ്റ്","Consultant Endocrinologist":"കൺസൾട്ടന്റ് എൻഡോക്രൈനോളജിസ്റ്റ്","Consultant Gastroenterologist":"കൺസൾട്ടന്റ് ഗ്യാസ്ട്രോഎന്ററോളജിസ്റ്റ്","Consultant Oncology Specialist":"കൺസൾട്ടന്റ് ഓങ്കോളജി സ്പെഷ്യലിസ്റ്റ്"};
+const SVC_ML={lab:["രക്തം, ഷുഗർ, മൂത്രം തുടങ്ങിയ പതിവ് പരിശോധനകൾ.","24×7 · രാത്രിയിലും ടെക്നീഷ്യൻ"],bed:["20 കിടക്കകൾ — ജനറൽ വാർഡുകളും അഞ്ച് പ്രൈവറ്റ് സ്യൂട്ടുകളും.","അഡ്മിഷൻ 24×7"],xray:["എക്സ്-റേ ടെക്നീഷ്യനോടുകൂടിയ ഡിജിറ്റൽ റേഡിയോഗ്രഫി.","24×7"],pill:["നിർദേശിച്ച മരുന്നുകൾക്കായി ആശുപത്രിക്കുള്ളിൽ ഫാർമസി.","24×7"],ecg:["പോർട്ടബിൾ ഇ.സി.ജി ഉൾപ്പെടെ ഇലക്ട്രോകാർഡിയോഗ്രഫി.","ആവശ്യാനുസരണം"],move:["പരിക്കിന് ശേഷമുള്ള വീണ്ടെടുക്കൽ, സന്ധി–നടുവേദന, പുനരധിവാസം.","ദിവസവും · 10 AM – 5 PM"]};
+const dDesc=id=>L(DEPT[id].d,DEPT_ML[id]&&DEPT_ML[id].d);
+const dMeta=id=>L(DEPT[id].meta||"",DEPT_ML[id]&&DEPT_ML[id].meta);
+const dTreats=id=>LANG==="ml"&&DEPT_ML[id]&&DEPT_ML[id].treats?DEPT_ML[id].treats:DEPT[id].treats;
+const dTitle=t=>L(t,TITLE_ML[t]);
+
 const ACTIVE_DEPTS=DEPTS.filter(d=>!d.paused);
 const isActive=id=>DEPT[id]&&!DEPT[id].paused;
 // Department-level OPD (any of the department's doctors may be on duty)
@@ -1011,7 +1031,7 @@ const ML={
  info_h:"വരുന്നതിന് മുമ്പ്",i1h:"അപ്പോയിന്റ്മെന്റ്",i1:"+91 62357 69975 ൽ വിളിക്കുക / വാട്സ്ആപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഈ പേജിൽ അഭ്യർത്ഥന അയയ്ക്കുക.",
  i2h:"സന്ദർശക സ്പെഷ്യലിസ്റ്റുകൾ",i2:"ക്ലിനിക്കുകൾ നിശ്ചിത തീയതികളിൽ. യാത്രയ്ക്ക് മുമ്പ് തീയതി ഉറപ്പാക്കുക.",i3h:"അടിയന്തര ചികിത്സ",i3:"കാഷ്വാലിറ്റി 24 മണിക്കൂറും. ഉയർന്ന ചികിത്സ ആവശ്യമുള്ളവരെ സ്ഥിരപ്പെടുത്തി റഫർ ചെയ്യും.",
  i4h:"കൊണ്ടുവരേണ്ടവ",i4:"പഴയ കുറിപ്പടികൾ, പരിശോധനാ റിപ്പോർട്ടുകൾ, ഡിസ്ചാർജ് സമ്മറി, ഇപ്പോൾ കഴിക്കുന്ന മരുന്നുകൾ.",
- faq_h:"പതിവ് ചോദ്യങ്ങൾ",contact_h:"ബന്ധപ്പെടാനും വഴിയും",c_addr:"വിലാസം",c_phone:"ഫോൺ & വാട്സ്ആപ്പ്",c_land:"ലാൻഡ്‌ലൈൻ",c_email:"ഇമെയിൽ",c_hours:"സമയം",
+ faq_h:"പതിവ് ചോദ്യങ്ങൾ",faq1q:"എസെൻസ് ഹോസ്പിറ്റൽ 24 മണിക്കൂറും തുറന്നിരിക്കുമോ?",faq1a:"അതെ. കാഷ്വാലിറ്റി വർഷത്തിലെ 365 ദിവസവും 24 മണിക്കൂറും പ്രവർത്തിക്കുന്നു; ഡോക്ടറും നഴ്സുമാരും എപ്പോഴും ഡ്യൂട്ടിയിലുണ്ടാകും. ലബോറട്ടറി, ഡിജിറ്റൽ എക്സ്-റേ, ഫാർമസി എന്നിവയും രാത്രിയിൽ ലഭ്യമാണ്.",faq2q:"എസെൻസ് ഹോസ്പിറ്റൽ എവിടെയാണ്?",faq2a:"ന്യൂ ബസ് സ്റ്റാൻഡിന് സമീപം, മാതമംഗലം (എം.എം. ബസാർ), കണ്ണൂർ, കേരളം 670306.",faq3q:"ശിശുരോഗ വിദഗ്ധൻ എപ്പോഴാണ് ലഭ്യമാകുക?",faq3a:"തിങ്കൾ മുതൽ ശനി വരെ: Dr. Swetha U. K. രാവിലെ 9:00 മുതൽ 11:00 വരെയും Dr. Afsal Ameen V. P. വൈകിട്ട് 4:30 മുതൽ 7:00 വരെയും. കുത്തിവെപ്പ്, വളർച്ചാ നിരീക്ഷണം, പോഷകാഹാര നിർദേശങ്ങൾ, നവജാതശിശു പരിചരണം എന്നിവയും ശിശുരോഗ വിഭാഗത്തിൽ ലഭ്യമാണ്.",faq4q:"ജനറൽ മെഡിസിൻ ഒ.പി. എപ്പോഴാണ്?",faq4a:"ചൊവ്വ, വ്യാഴം, ശനി, ഞായർ ദിവസങ്ങളിൽ വൈകിട്ട് 4:00 മുതൽ 6:00 വരെ. കൺസൾട്ടന്റ് ഫിസിഷ്യൻമാർ: Dr. S. J. Gopu, Dr. Yasin Jawahar.",faq5q:"ഓർത്തോപീഡിക് വിദഗ്ധൻ എപ്പോഴാണ് ലഭ്യമാകുക?",faq5a:"Dr. Gerard Savio തിങ്കൾ, വെള്ളി ദിവസങ്ങളിൽ വൈകിട്ട് 6:00 മുതൽ 7:30 വരെ.",faq6q:"ന്യൂറോളജിസ്റ്റ് എപ്പോഴാണ് വരുന്നത്?",faq6a:"മംഗലാപുരം ഇന്ത്യാന ഹോസ്പിറ്റലിലെ Dr. Shaheer V. K. എല്ലാ മാസവും ആദ്യ ഞായറാഴ്ച രാവിലെ 7:30 മുതൽ ഉച്ചയ്ക്ക് 1:00 വരെ.",faq7q:"മംഗലാപുരത്തുനിന്ന് സ്പെഷ്യലിസ്റ്റുകൾ വരാറുണ്ടോ?",faq7a:"ഉണ്ട്. ന്യൂറോളജി, നെഫ്രോളജി, എൻഡോക്രൈനോളജി & ഡയബറ്റോളജി, ഗ്യാസ്ട്രോഎന്ററോളജി, ഓങ്കോളജി വിഭാഗങ്ങളിൽ സന്ദർശക ഡോക്ടർമാരുടെ ക്ലിനിക്കുകൾ നടക്കുന്നു. അടുത്ത തീയതി അറിയാൻ റിസപ്ഷനിൽ വിളിക്കുക.",faq8q:"ഓൺലൈനായി അയച്ച അഭ്യർത്ഥന ഉറപ്പായ അപ്പോയിന്റ്മെന്റ് ആണോ?",faq8a:"അല്ല. ഓൺലൈൻ അഭ്യർത്ഥനയ്ക്ക് ഒരു റഫറൻസ് നമ്പർ ലഭിക്കും. റിസപ്ഷനിൽ നിന്ന് സമയം അറിയിച്ച് വിളിക്കുമ്പോഴോ വാട്സ്ആപ്പ് ചെയ്യുമ്പോഴോ ആണ് അപ്പോയിന്റ്മെന്റ് ഉറപ്പാകുന്നത്.",faq9q:"കിടത്തിച്ചികിത്സയ്ക്ക് മുറികളുണ്ടോ?",faq9a:"ഉണ്ട് — ജനറൽ വാർഡുകളും അഞ്ച് പ്രൈവറ്റ് സ്യൂട്ടുകളും ഉൾപ്പെടെ 20 കിടക്കകൾ. അഡ്മിഷനായി റിസപ്ഷനിൽ വിളിക്കുക.",contact_h:"ബന്ധപ്പെടാനും വഴിയും",c_addr:"വിലാസം",c_addr_v:"എസെൻസ് ഹോസ്പിറ്റൽ, ന്യൂ ബസ് സ്റ്റാൻഡിന് സമീപം,<br>ചെറുതാഴം – കുറ്റൂർ – പെരിങ്ങോം റോഡ്,<br>മാതമംഗലം (എം.എം. ബസാർ), കണ്ണൂർ, കേരളം 670306",c_phone:"ഫോൺ & വാട്സ്ആപ്പ്",c_land:"ലാൻഡ്‌ലൈൻ",c_email:"ഇമെയിൽ",c_hours:"സമയം",
  c_hours_v:"കാഷ്വാലിറ്റി, ലാബ്, എക്സ്-റേ, ഫാർമസി: 24×7 · ഫിസിയോതെറാപ്പി: ദിവസവും 10 AM – 5 PM · സ്പെഷ്യലിസ്റ്റ് ഒ.പി.: സമയക്രമം കാണുക",
  reviews:"ഗൂഗിൾ റിവ്യൂകൾ",enq:"അന്വേഷണം അയയ്ക്കുക",ft_patients:"രോഗികൾക്ക്",ft_hospital:"ആശുപത്രി",careers:"ജോലി ഒഴിവുകൾ",feedback:"അഭിപ്രായങ്ങളും അന്വേഷണങ്ങളും",
  m_call:"വിളിക്കുക",m_dir:"വഴി",m_book:"ബുക്ക് ചെയ്യുക"
@@ -1153,23 +1173,23 @@ function renderDoctors(){
   $("#doc-grid").innerHTML=list.length?list.map(d=>{
     const nx=nextSession(d);
     return `<article class="card doc">
-      <div class="doc-top">${avatar(d,"lg")}<div style="min-width:0"><div class="doc-spec">${d.dept.map(deptName).join(" & ")}</div><h3 class="doc-name">${esc(d.name)}</h3>${d.title?`<div class="doc-qual doc-title" style="color:var(--text-2);font-weight:500">${esc(d.title)}</div>`:""}${d.qual?`<div class="doc-qual doc-more">${esc(d.qual)}</div>`:""}</div></div>
+      <div class="doc-top">${avatar(d,"lg")}<div style="min-width:0"><div class="doc-spec">${d.dept.map(deptName).join(" & ")}</div><h3 class="doc-name">${esc(d.name)}</h3>${d.title?`<div class="doc-qual doc-title" style="color:var(--text-2);font-weight:500">${esc(dTitle(d.title))}</div>`:""}${d.qual?`<div class="doc-qual doc-more">${esc(d.qual)}</div>`:""}</div></div>
       <div class="doc-sum"><span class="nx">${L("Next OPD","അടുത്ത ഒ.പി.")}: <b>${nx?`${dayWord(nx)}, ${fmt12(nx.s.from)}`:L("Call to confirm","വിളിച്ച് ഉറപ്പാക്കുക")}</b></span></div>
       <dl class="doc-more">
         <div><dt>${L("Consults","സമയം")}</dt><dd>${hoursText(d)}</dd></div>
         <div><dt>${L("Next OPD","അടുത്ത ഒ.പി.")}</dt><dd>${nx?`${dayWord(nx)}, ${fmt12(nx.s.from)}`:L("Call to confirm","വിളിച്ച് ഉറപ്പാക്കുക")}</dd></div>
         <div><dt>${L("Type","തരം")}</dt><dd>${d.type==="visiting"?L("Visiting","സന്ദർശകൻ")+(d.from?` — ${esc(d.from)}`:""):L("Resident","സ്ഥിരം")}</dd></div>
       </dl>
-      <div class="doc-acts">${d.dept.includes("casualty")?`<a class="btn btn-danger-outline" href="tel:${CONFIG.phone}">${L("Call Casualty","കാഷ്വാലിറ്റിയിലേക്ക് വിളിക്കുക")}</a>`:`<a class="btn btn-primary" href="#book" data-book-doc="${esc(d.name)}">${L("Book","ബുക്ക് ചെയ്യുക")}<span class="bk-name">&nbsp;${L("with ","")}${esc(d.name.replace(/^Dr\.\s*/,"Dr "))}</span></a>`}<button type="button" class="btn btn-secondary doc-toggle" aria-expanded="false">${L("Details","വിവരങ്ങൾ")}</button></div>
+      <div class="doc-acts">${d.dept.includes("casualty")?`<a class="btn btn-danger-outline" href="tel:${CONFIG.phone}">${L("Call Casualty","കാഷ്വാലിറ്റിയിലേക്ക് വിളിക്കുക")}</a>`:`<a class="btn btn-primary" href="#book" data-book-doc="${esc(d.name)}">${L("Book","ബുക്ക് ചെയ്യുക")}<span class="bk-name">&nbsp;${L("with ","· ")}${esc(d.name.replace(/^Dr\.\s*/,"Dr "))}</span></a>`}<button type="button" class="btn btn-secondary doc-toggle" aria-expanded="false">${L("Details","വിവരങ്ങൾ")}</button></div>
     </article>`;}).join(""):`<div class="card empty" style="grid-column:1/-1"><p class="h4">${L("No doctor matches these filters","ഈ തിരച്ചിലിൽ ഡോക്ടർമാരില്ല")}</p><button class="btn btn-secondary btn-sm" type="button" id="clear-doc">${L("Clear filters","ഫിൽട്ടർ മാറ്റുക")}</button></div>`;
 }
 function renderDepts(){
   $("#dept-grid").innerHTML=ACTIVE_DEPTS.filter(d=>!d.service).map(d=>{
-    let meta=d.meta||"";
+    let meta=dMeta(d.id);
     const dd=DOCTORS.filter(x=>x.dept.includes(d.id)&&x.dates).flatMap(x=>x.dates).filter(x=>x.date>=iso(nowIST())).sort((a,b)=>a.date.localeCompare(b.date))[0];
     if(dd) meta=L(`KMC Mangalore · next ${fmtDate(new Date(dd.date+"T00:00"))}, ${fmt12(dd.from)}`,`KMC മംഗലാപുരം · അടുത്തത് ${fmtDate(new Date(dd.date+"T00:00"))}`);
     if(d.id==="neuro"){const n=nextFirstSunday(nowIST());meta=L(`First Sunday monthly · next ${fmtDate(n)}`,`എല്ലാ മാസവും ആദ്യ ഞായർ · അടുത്തത് ${fmtDate(n)}`);}
-    return `<button class="dept" type="button" data-dept="${d.id}"><span class="h4">${esc(deptName(d.id))}</span><p>${esc(d.d)}</p>${meta?`<span class="meta">${esc(meta)}</span>`:""}</button>`;}).join("");
+    return `<button class="dept" type="button" data-dept="${d.id}"><span class="h4">${esc(deptName(d.id))}</span><p>${esc(dDesc(d.id))}</p>${meta?`<span class="meta">${esc(meta)}</span>`:""}</button>`;}).join("");
   $("#foot-depts").innerHTML=ACTIVE_DEPTS.filter(d=>!d.service).slice(0,6).map(d=>`<li><a href="#" data-dept="${d.id}">${esc(deptName(d.id))}</a></li>`).join("")+`<li><a href="#departments">${L("All departments","എല്ലാ വിഭാഗങ്ങളും")}</a></li>`;
 }
 let activeSym=null;
@@ -1182,7 +1202,7 @@ function renderFinder(){
   out.innerHTML=`<div class="alert alert-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><strong>${L("Suggested","നിർദ്ദേശിക്കുന്നത്")}: ${s.to.map(deptName).join(L(" or "," / "))}</strong>${nx?`${L("Next OPD","അടുത്ത ഒ.പി.")}: ${dayWord(nx)}, ${fmt12(nx.s.from)} – ${fmt12(nx.s.to)} · ${esc(nx.s.doc.name)}`:L("Call reception for the next clinic date.","അടുത്ത ക്ലിനിക് തീയതിക്ക് റിസപ്ഷനിൽ വിളിക്കുക.")}<div class="btn-group" style="margin-top:10px"><a class="btn btn-primary btn-sm" href="#book" data-book-dept="${s.to[0]}">${L("Book Appointment","അപ്പോയിന്റ്മെന്റ് ബുക്ക് ചെയ്യുക")}</a><button class="btn btn-secondary btn-sm" type="button" data-dept="${s.to[0]}">${L("About this department","വിഭാഗത്തെക്കുറിച്ച്")}</button></div></div></div>`;
 }
 function renderServices(){
-  $("#svc-grid").innerHTML=SERVICES.map(s=>`<div class="card svc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.i]}</svg></span><div><h3 class="h4">${esc(L(s.t,s.ml))}</h3><p>${esc(s.d)}</p><span class="hrs">${esc(s.h)}</span></div></div>`).join("");
+  $("#svc-grid").innerHTML=SERVICES.map(s=>`<div class="card svc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.i]}</svg></span><div><h3 class="h4">${esc(L(s.t,s.ml))}</h3><p>${esc(L(s.d,SVC_ML[s.i]&&SVC_ML[s.i][0]))}</p><span class="hrs">${esc(L(s.h,SVC_ML[s.i]&&SVC_ML[s.i][1]))}</span></div></div>`).join("");
   if(CONFIG.photos.length){$("#gallery-wrap").hidden=false;$("#gallery").innerHTML=CONFIG.photos.map((p,i)=>`<img src="${esc(p)}" alt="Esens Hospital photo ${i+1}" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;border-radius:12px;width:100%">`).join("");}
 }
 function renderBookSelects(){
@@ -1245,9 +1265,9 @@ function openModal(title,html){
 function closeModal(){if(!$("#modal").classList.contains("show"))return;$("#modal").classList.remove("show");document.body.style.overflow="";lastFocus&&lastFocus.focus&&lastFocus.focus();}
 function openDept(id){
   const d=DEPT[id],docs=DOCTORS.filter(x=>x.dept.includes(id)),nx=nextForDepts([id]);
-  openModal(esc(deptName(id)),`<p style="margin-top:0">${esc(d.d)}</p>
-   ${d.treats.length?`<h3 class="h4">${id==="paed"?L("Services","സേവനങ്ങൾ"):L("Areas of care","ചികിത്സാ മേഖലകൾ")}</h3><ul>${d.treats.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-   ${docs.length?`<h3 class="h4" style="margin-top:16px">${L("Doctors","ഡോക്ടർമാർ")}</h3><div class="stack-2" style="margin-top:8px">${docs.map(x=>`<div class="row" style="align-items:flex-start">${avatar(x,"sm")}<div><b>${esc(x.name)}</b>${x.title?`<div class="small muted">${esc(x.title)}</div>`:""}${x.qual?`<div class="small muted">${esc(x.qual)}</div>`:""}<div class="small">${hoursText(x)}</div></div></div>`).join("")}</div>`:""}
+  openModal(esc(deptName(id)),`<p style="margin-top:0">${esc(dDesc(id))}</p>
+   ${d.treats.length?`<h3 class="h4">${id==="paed"?L("Services","സേവനങ്ങൾ"):L("Areas of care","ചികിത്സാ മേഖലകൾ")}</h3><ul>${dTreats(id).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+   ${docs.length?`<h3 class="h4" style="margin-top:16px">${L("Doctors","ഡോക്ടർമാർ")}</h3><div class="stack-2" style="margin-top:8px">${docs.map(x=>`<div class="row" style="align-items:flex-start">${avatar(x,"sm")}<div><b>${esc(x.name)}</b>${x.title?`<div class="small muted">${esc(dTitle(x.title))}</div>`:""}${x.qual?`<div class="small muted">${esc(x.qual)}</div>`:""}<div class="small">${hoursText(x)}</div></div></div>`).join("")}</div>`:""}
    ${DEPT_SCHEDULE[id]?`<p><b>${L("Department OPD","വിഭാഗം ഒ.പി.")}: ${daysText(DEPT_SCHEDULE[id].days)} · ${fmt12(DEPT_SCHEDULE[id].from)} – ${fmt12(DEPT_SCHEDULE[id].to)}</b></p>`:""}${id==="physio"?`<p><b>${L("Every day, 10 AM – 5 PM","ദിവസവും 10 AM – 5 PM")}</b></p>`:""}
    <div class="alert alert-info" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>${nx?`<strong>${L("Next OPD","അടുത്ത ഒ.പി.")}</strong>${dayWord(nx)}, ${fmt12(nx.s.from)} – ${fmt12(nx.s.to)} · ${esc(nx.s.doc.name)}`:id==="casualty"?`<strong>${L("Open 24×7","24×7 തുറന്നിരിക്കുന്നു")}</strong>`:`<strong>${L("Clinic dates","ക്ലിനിക് തീയതികൾ")}</strong>${L("Call reception to confirm the next date.","അടുത്ത തീയതിക്ക് റിസപ്ഷനിൽ വിളിക്കുക.")}`}</div></div>
    <div class="btn-group" style="margin-top:20px">${id==="casualty"?`<a class="btn btn-danger" href="tel:${CONFIG.phone}">${L("Call Casualty","കാഷ്വാലിറ്റിയിലേക്ക് വിളിക്കുക")}</a>`:`<a class="btn btn-primary" href="#book" data-book-dept="${id}">${L("Book Appointment","അപ്പോയിന്റ്മെന്റ് ബുക്ക് ചെയ്യുക")}</a>`}<a class="btn btn-secondary" href="${waUrl(`Hello Esens Hospital, I'd like details about ${d.en}.`)}" target="_blank" rel="noopener">${L("Ask on WhatsApp","വാട്സ്ആപ്പിൽ ചോദിക്കുക")}</a></div>`);
@@ -1372,7 +1392,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElem
   $("#yr").textContent=new Date().getFullYear();
   $("#b-date").min=iso(nowIST());
   if(CONFIG.googleRating){const r=$("#g-rating");r.hidden=false;r.innerHTML=`<a class="reviews-link" href="${CONFIG.reviewsUrl}" style="color:var(--text-2);text-decoration:none"><span aria-hidden="true" style="color:#B54708">★</span> <b style="color:var(--text)">${CONFIG.googleRating.stars}</b> on Google · <span style="text-decoration:underline">${CONFIG.googleRating.count} reviews</span></a>`;bindLinks();}
-  if(CONFIG.heroPhoto){$("#hero-side").innerHTML=`<figure class="photo hero-photo" style="margin:0"><img src="${esc(CONFIG.heroPhoto)}" srcset="${esc(CONFIG.heroPhotoSmall||CONFIG.heroPhoto)} 900w, ${esc(CONFIG.heroPhoto)} 1600w" sizes="(max-width: 900px) 100vw, 560px" width="1600" height="900" fetchpriority="high" alt="Esens Hospital building near the New Bus Stand, Mathamangalam"><figcaption class="photo-cap"><b>Esens Hospital</b>${esc(L("Near New Bus Stand, Mathamangalam (M.M. Bazar), Kannur 670306","ന്യൂ ബസ് സ്റ്റാൻഡിന് സമീപം, മാതമംഗലം, കണ്ണൂർ 670306"))}</figcaption></figure>`;}
+  if(CONFIG.heroPhoto){$("#hero-side").innerHTML=`<figure class="photo hero-photo" style="margin:0"><img src="${esc(CONFIG.heroPhoto)}" srcset="${esc(CONFIG.heroPhotoSmall||CONFIG.heroPhoto)} 900w, ${esc(CONFIG.heroPhoto)} 1600w" sizes="(max-width: 900px) 100vw, 560px" width="1600" height="900" fetchpriority="high" alt="Esens Hospital building near the New Bus Stand, Mathamangalam"><figcaption class="photo-cap"><b data-i18n="photo_cap_t">Esens Hospital</b><span data-i18n="photo_cap">Near New Bus Stand, Mathamangalam (M.M. Bazar), Kannur 670306</span></figcaption></figure>`;}
   let embedded=true;try{embedded=window.self!==window.top;}catch(e){}
   if(!embedded&&CONFIG.mapsEmbed){const i=document.createElement("iframe");i.src=CONFIG.mapsEmbed;i.loading="lazy";i.title="Map showing Esens Hospital";i.referrerPolicy="no-referrer-when-downgrade";$("#map").appendChild(i);}
   let saved="en";try{saved=localStorage.getItem("esens-lang")||"en";}catch(e){}
