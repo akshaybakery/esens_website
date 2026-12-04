@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.esens.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.esens.in/</loc></url>
+  <url><loc>https://www.esens.in/services/casualty/</loc></url>
+  <url><loc>https://www.esens.in/services/paediatrics/</loc></url>
+  <url><loc>https://www.esens.in/services/general-medicine/</loc></url>
+  <url><loc>https://www.esens.in/services/orthopaedics/</loc></url>
+  <url><loc>https://www.esens.in/services/neurology/</loc></url>
+  <url><loc>https://www.esens.in/services/gastroenterology/</loc></url>
+  <url><loc>https://www.esens.in/services/nephrology/</loc></url>
+  <url><loc>https://www.esens.in/services/endocrinology/</loc></url>
+  <url><loc>https://www.esens.in/services/oncology/</loc></url>
+  <url><loc>https://www.esens.in/services/diagnostics/</loc></url>
 </urlset>
