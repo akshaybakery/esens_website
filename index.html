@@ -17,6 +17,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   gtag('js', new Date());
   gtag('config', 'G-MXE7846344');
 </script>
+<!-- Meta Pixel (for Facebook/Instagram ads to people who visited esens.in).
+     Paste the Pixel ID from Meta Events Manager below. While it is empty, nothing from Meta loads.
+     Kept on the homepage only (not on the department pages). Sends only PageView, Contact (call or
+     WhatsApp tap) and Lead (form sent) with no details: never the department, symptom, name or number.
+     autoConfig is off so Meta does not read button text on the page. -->
+<script>
+(function(){var PIXEL_ID="";if(!PIXEL_ID)return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,PIXEL_ID);fbq('init',PIXEL_ID);fbq('track','PageView');})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Esens Hospital, Mathamangalam, Kannur | 24×7 Casualty, OPD & Diagnostics</title>
 <meta name="description" content="Esens Hospital, near the New Bus Stand, Mathamangalam, Kannur. 24×7 casualty, laboratory, digital X-ray and pharmacy; paediatrics, orthopaedics, general medicine, neurology, gastroenterology, nephrology, diabetology, oncology and physiotherapy. Call +91 62357 69975.">
@@ -887,7 +897,9 @@ body.typing .mbar{display:none}
 
 <script>
 /* ===================== ANALYTICS (anonymous only) ===================== */
-function track(event, params){ try{ if(typeof window.gtag==="function") window.gtag("event", event, params||{}); }catch(e){} }
+function track(event, params){ try{ if(typeof window.gtag==="function") window.gtag("event", event, params||{}); }catch(e){} trackMeta(event); }
+/* Meta Pixel: generic events only, never with details */
+function trackMeta(event){ try{ if(typeof window.fbq!=="function") return; if(event==="whatsapp_click"||event==="call_click") window.fbq("track","Contact"); else if(event==="appointment_request"||event==="generate_lead"||event==="enquiry_submit") window.fbq("track","Lead"); }catch(e){} }
 
 /* ===================== CONFIG ===================== */
 const CONFIG = {
@@ -1252,7 +1264,7 @@ function renderAll(){renderHeroCard();renderToday();renderSchedule();renderDocto
 /* ===================== MODALS ===================== */
 let lastFocus=null;
 const PAGES={
- privacy:["Privacy notice",`<p>When you fill in a form, Esens Hospital receives only what you type: name, mobile number, the department or service you choose and any notes. We use it to reply to your request by phone or WhatsApp.</p><h3 class="h4">Website analytics</h3><p>We use Google Analytics to count visits and see which pages and buttons are used. It does not tell us who you are, and we never send your name, number or form details to Google.</p><h3 class="h4">Your choices</h3><p>Reply STOP to any WhatsApp message to stop further messages. To see, correct or delete your details, email care@esens.in or call +91 62357 69975.</p><p class="small muted">Written with India's Digital Personal Data Protection Act, 2023 in mind. To be reviewed by the hospital's legal adviser.</p>`],
+ privacy:["Privacy notice",`<p>When you fill in a form, Esens Hospital receives only what you type: name, mobile number, the department or service you choose and any notes. We use it to reply to your request by phone or WhatsApp.</p><h3 class="h4">Website analytics</h3><p>We use Google Analytics to count visits and see which pages and buttons are used. It does not tell us who you are, and we never send your name, number or form details to Google.</p><h3 class="h4">Facebook and Instagram ads</h3><p>Our homepage uses the Meta Pixel so that Esens Hospital ads can be shown on Facebook and Instagram to people who visited this website. Meta is told only that a visit happened and whether a call, WhatsApp or form button was used. We never send Meta the department or service you looked at, your symptoms, your name or your number. You can control ads based on website visits in your Facebook or Instagram ad settings.</p><h3 class="h4">Your choices</h3><p>Reply STOP to any WhatsApp message to stop further messages. To see, correct or delete your details, email care@esens.in or call +91 62357 69975.</p><p class="small muted">Written with India's Digital Personal Data Protection Act, 2023 in mind. To be reviewed by the hospital's legal adviser.</p>`],
  terms:["Terms of use",`<p>Doctor timings and clinic dates on this website can change, particularly on holidays. Confirm with reception before travelling. An online request is not a confirmed appointment.</p>`],
  disclaimer:["Medical disclaimer",`<p>Information on this website, including the department guide, is general information and not medical advice or a diagnosis. In an emergency come directly to Casualty or call +91 62357 69975.</p>`],
  careers:["Careers",`<p>We hire doctors, nurses, lab and X-ray technicians, pharmacists, physiotherapists and front-office staff from time to time. Email your CV to <a href="mailto:care@esens.in">care@esens.in</a> with the role in the subject line.</p>`],
