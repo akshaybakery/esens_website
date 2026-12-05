@@ -112,7 +112,11 @@ for (const [slug, id] of PAGES) {
   const crumb = id ? deptName(id) : "ലബോറട്ടറി, എക്സ്-റേ, ഇ.സി.ജി";
   const title = `${id ? deptName(id) : "ലബോറട്ടറി, ഡിജിറ്റൽ എക്സ്-റേ, ഇ.സി.ജി"} — മാതമംഗലം, കണ്ണൂർ | ${NAME}`;
   const desc = `${lead} ${NAME}, മാതമംഗലം, കണ്ണൂർ. വിളിക്കുക: +91 62357 69975.`;
-  const body = `<nav aria-label="ബ്രെഡ്ക്രംബ്"><a href="/ml/">${NAME}</a> / ${esc(crumb)}</nav><article class="card"><h1>${esc(h1)}</h1><p>${esc(lead)}</p>${docsHtml}${actions}<dl>${visiting ? `<dt>${esc(ML.i2h)}</dt><dd>${esc(ML.i2)}</dd>` : ""}<dt>${esc(ML.i3h)}</dt><dd>${esc(ML.i3)}</dd><dt>${esc(ML.i4h)}</dt><dd>${esc(ML.i4)}</dd></dl><p class="note">${esc(ML.today_note)}</p></article>${location}${deptList()}`;
+  // Optional longer Malayalam content for a department: scripts/ml_extra/<slug>.html (replaces the short notes below)
+  const extraFile = path.join(ROOT, "scripts", "ml_extra", slug + ".html");
+  const extra = fs.existsSync(extraFile) ? fs.readFileSync(extraFile, "utf8").trim() : "";
+  const notes = extra || `<dl>${visiting ? `<dt>${esc(ML.i2h)}</dt><dd>${esc(ML.i2)}</dd>` : ""}<dt>${esc(ML.i3h)}</dt><dd>${esc(ML.i3)}</dd><dt>${esc(ML.i4h)}</dt><dd>${esc(ML.i4)}</dd></dl>`;
+  const body = `<nav aria-label="ബ്രെഡ്ക്രംബ്"><a href="/ml/">${NAME}</a> / ${esc(crumb)}</nav><article class="card"><h1>${esc(h1)}</h1><p>${esc(lead)}</p>${docsHtml}${actions}${notes}<p class="note">${esc(ML.today_note)}</p></article>${location}${deptList()}`;
   const graph = [
     { "@type": "MedicalWebPage", "@id": url + "#webpage", url, name: title, description: desc, inLanguage: "ml-IN",
       isPartOf: { "@id": ORIGIN + "/#website" }, about: { "@id": HID }, specialty: spec, breadcrumb: { "@id": url + "#breadcrumb" } },
