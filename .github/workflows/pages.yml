@@ -27,7 +27,7 @@ jobs:
       - name: Prepare site folder (public files only)
         run: |
           mkdir _site
-          cp -r index.html 404.html robots.txt sitemap.xml llms.txt google9f0fe59d8d3ad27c.html og-image.jpg photos services about-us contact-us treatments ml _site/
+          cp -r index.html 404.html robots.txt sitemap.xml llms.txt google9f0fe59d8d3ad27c.html og-image.jpg photos services about-us contact-us treatments ml assets privacy terms medical-disclaimer _site/
           touch _site/.nojekyll
       - name: Validate SEO and browser rendering
         env:

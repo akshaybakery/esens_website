@@ -1,4 +1,4 @@
-// Builds the Malayalam pages (/ml/ and /ml/services/<slug>/) from the data in index.html,
+// Builds the Malayalam pages (/ml/ and /ml/services/<slug>/) from the data in assets/site.js,
 // so doctor names, timings and Malayalam text stay in step with the homepage.
 // Usage: node scripts/build_ml.mjs [siteRoot]   (default: repository root)
 import fs from "node:fs";
@@ -9,7 +9,7 @@ const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(new URL(impo
 const ORIGIN = "https://www.esens.in";
 const HID = ORIGIN + "/#hospital";
 const MAPS = "https://maps.google.com/?cid=16714360541218253651";
-const src = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const src = ["index.html", "assets/site.js"].map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n");
 
 function grab(re, name) {
   const m = src.match(re);
