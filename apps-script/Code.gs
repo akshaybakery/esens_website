@@ -1,9 +1,10 @@
 /**
  * Esens Hospital website forms -> Google Sheet + email alert.
- * Paste into the Apps Script editor of a Google Sheet (Extensions > Apps Script),
- * then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+ * Standalone Apps Script project (script.google.com) writing to the sheet SHEET_ID.
+ * Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  * See SETUP.md in the website repository.
  */
+const SHEET_ID = '1ZlAyYcnEPCW6HU2lYIRY0h0F1QpaNFAZFJqjXM3Olek';   // "Esens website requests" in esenshospital@gmail.com
 const NOTIFY_EMAIL = 'care@esens.in';   // who gets an email for every request; add more with commas
 
 const TABS = {
@@ -31,7 +32,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     let sh = ss.getSheetByName(tab.name);
     if (!sh) {
       sh = ss.insertSheet(tab.name);
@@ -49,7 +50,7 @@ function doPost(e) {
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
     subject: label + ' ' + clean(d.ref) + ' - ' + clean(d.name) + (d.department ? ' (' + clean(d.department) + ')' : ''),
-    body: lines.join('\n') + '\n\nCall or WhatsApp the patient to confirm. Mark Status in the sheet when done.\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
+    body: lines.join('\n') + '\n\nCall or WhatsApp the patient to confirm. Mark Status in the sheet when done.\n' + SpreadsheetApp.openById(SHEET_ID).getUrl(),
   });
   return reply('ok');
 }
@@ -65,6 +66,7 @@ function reply(t) { return ContentService.createTextOutput(t); }
 
 // Run once from the editor (select testSetup, press Run) to grant permissions and check the email arrives.
 function testSetup() {
+  SpreadsheetApp.openById(SHEET_ID).rename('Esens website requests');
   doPost({postData: {contents: JSON.stringify({type: 'appointment', ref: 'TEST-1', name: 'Test patient', phone: '+919999999999',
     department: 'Paediatrics', doctor: 'Any', date: 'Flexible', notes: 'Setup test - delete this row', lang: 'en'})}});
 }
