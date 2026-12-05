@@ -62,6 +62,12 @@ function clean(v) {
   return s;
 }
 
+// Health check for the monthly website audit: GET the /exec URL; "ok" means the sheet is reachable.
+function doGet() {
+  try { SpreadsheetApp.openById(SHEET_ID).getName(); return reply('ok'); }
+  catch (err) { return reply('error: sheet not reachable'); }
+}
+
 function reply(t) { return ContentService.createTextOutput(t); }
 
 // Run once from the editor (select testSetup, press Run) to grant permissions and check the email arrives.

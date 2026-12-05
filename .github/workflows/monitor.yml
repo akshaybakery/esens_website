@@ -1,0 +1,17 @@
+name: Weekly live-site check (pages, Malayalam, Search Console file, appointment form)
+
+on:
+  schedule:
+    - cron: "17 1 * * 1"   # Mondays 06:47 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check https://www.esens.in and the form backend
+        run: python3 scripts/monitor_live.py
