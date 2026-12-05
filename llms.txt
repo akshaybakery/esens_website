@@ -1,6 +1,6 @@
 # Esens Hospital, Mathamangalam
 
-> Esens Hospital (registered as Sree Narayana Hospital; part of Sree Narayana Hospital Group) is a 20-bed multi-specialty hospital near the New Bus Stand, Mathamangalam (M.M. Bazar), Kannur, Kerala 670306, India. Casualty, laboratory, digital X-ray and pharmacy are open 24 hours, every day. Phone / WhatsApp: +91 62357 69975. Landline: 04985 217056. Email: care@esens.in.
+> Esens Hospital, started by its directors Mr. Govindan and Mr. Vijayan for the local community, is a 20-bed multi-specialty hospital near the New Bus Stand, Mathamangalam (M.M. Bazar), Kannur, Kerala 670306, India. Casualty, laboratory, digital X-ray and pharmacy are open 24 hours, every day. Phone / WhatsApp: +91 62357 69975. Landline: 04985 217056. Email: care@esens.in.
 
 Patients come mainly from Mathamangalam and nearby areas of Kannur district. The website and WhatsApp replies are available in English and Malayalam. An online appointment request is confirmed only when reception calls or WhatsApps back with a time. In an emergency, go straight to casualty.
 
@@ -23,6 +23,7 @@ Patients come mainly from Mathamangalam and nearby areas of Kannur district. The
 
 ## Contact and directions
 - [Homepage with OPD schedule, doctors and booking](https://www.esens.in/)
+- [About Esens](https://www.esens.in/about-us/)
 - [All departments](https://www.esens.in/services/)
 - [Malayalam version (മലയാളം)](https://www.esens.in/ml/)
 - [Google Maps](https://maps.google.com/?cid=16714360541218253651)
