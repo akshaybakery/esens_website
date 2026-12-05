@@ -230,6 +230,8 @@ function nextForDepts(ids){
 }
 const dayWord=n=>n.i===0?L("Today","ഇന്ന്"):n.i===1?L("Tomorrow","നാളെ"):fmtDate(n.d);
 function waUrl(t){return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);}
+// When a form could not be sent to the hospital directly, open WhatsApp with the request already typed.
+function openWA(url){let w=null;try{w=window.open(url,"_blank");}catch(e){}if(!w)location.href=url;}
 const genRef=p=>p+"-"+Date.now().toString(36).slice(-5).toUpperCase();
 function statusBadge(s,cur,isToday){
   if(s.change&&s.change.cancelled) return `<span class="badge b-red">${L("Not available","ലഭ്യമല്ല")}</span>`;
@@ -422,12 +424,13 @@ async function onBook(e){
   const sent=await post(payload);
   track("appointment_request",{form:"appointment",department:dept,doctor_selected:doctor?"yes":"no"});
   const msg=`Appointment request\nRef: ${ref}\nName: ${name}\nMobile: +91 ${phone}${payload.age?`\nAge: ${payload.age}`:""}\nDepartment: ${deptLabel}\nDoctor: ${payload.doctor}\nPreferred date: ${payload.date}${payload.notes?`\nReason: ${payload.notes}`:""}`;
+  if(!sent)openWA(waUrl(msg));
   f.hidden=true;
   $$("#book-steps li").forEach((li,i)=>{li.className=i===0?"done":i===1?"current":"";});
   const r=$("#book-result");r.classList.add("show");
   r.innerHTML=`<span class="badge b-blue">${L("Request received — not yet confirmed","അഭ്യർത്ഥന ലഭിച്ചു — ഇനിയും ഉറപ്പായിട്ടില്ല")}</span>
-   <h3 class="h2" style="margin:12px 0 6px;font-size:24px">${sent?L("We've received your request","നിങ്ങളുടെ അഭ്യർത്ഥന ലഭിച്ചു"):L("One more step: send it on WhatsApp","ഒരു ചുവട് കൂടി: വാട്സ്ആപ്പിൽ അയയ്ക്കുക")}</h3>
-   <p class="muted" style="margin:0 0 12px">${sent?L("Reception will call or WhatsApp you to confirm a time. Your appointment is confirmed only after that.","സമയം ഉറപ്പാക്കാൻ റിസപ്ഷൻ വിളിക്കും / വാട്സ്ആപ്പ് ചെയ്യും. അതിന് ശേഷം മാത്രമേ അപ്പോയിന്റ്മെന്റ് ഉറപ്പാകൂ."):L("Tap the button below to send this request to reception on WhatsApp. They will reply to confirm a time.","താഴെയുള്ള ബട്ടൺ അമർത്തി അഭ്യർത്ഥന വാട്സ്ആപ്പിൽ അയയ്ക്കുക. സമയം ഉറപ്പാക്കി മറുപടി ലഭിക്കും.")}</p>
+   <h3 class="h2" style="margin:12px 0 6px;font-size:24px">${sent?L("We've received your request","നിങ്ങളുടെ അഭ്യർത്ഥന ലഭിച്ചു"):L("One more step: press Send in WhatsApp","ഒരു ചുവട് കൂടി: വാട്സ്ആപ്പിൽ Send അമർത്തുക")}</h3>
+   <p class="muted" style="margin:0 0 12px">${sent?L("Reception will call or WhatsApp you to confirm a time. Your appointment is confirmed only after that.","സമയം ഉറപ്പാക്കാൻ റിസപ്ഷൻ വിളിക്കും / വാട്സ്ആപ്പ് ചെയ്യും. അതിന് ശേഷം മാത്രമേ അപ്പോയിന്റ്മെന്റ് ഉറപ്പാകൂ."):L("WhatsApp has opened with your request already typed. Press Send so reception receives it; they will reply to confirm a time. If WhatsApp did not open, tap the button below.","നിങ്ങളുടെ അഭ്യർത്ഥന ടൈപ്പ് ചെയ്ത നിലയിൽ വാട്സ്ആപ്പ് തുറന്നിട്ടുണ്ട്. റിസപ്ഷനിൽ ലഭിക്കാൻ Send അമർത്തുക; സമയം ഉറപ്പാക്കി മറുപടി ലഭിക്കും. വാട്സ്ആപ്പ് തുറന്നില്ലെങ്കിൽ താഴെയുള്ള ബട്ടൺ അമർത്തുക.")}</p>
    <dl class="stack-2" style="margin:0 0 16px;padding:12px 16px;background:var(--gray-50);border:1px solid var(--border);border-radius:8px;font-size:14.5px">
      <div class="row between"><dt class="muted">${L("Reference","റഫറൻസ്")}</dt><dd style="margin:0"><span class="ref">${ref}</span></dd></div>
      <div class="row between"><dt class="muted">${L("Patient","രോഗി")}</dt><dd style="margin:0;font-weight:600">${esc(name)}</dd></div>
@@ -450,9 +453,10 @@ async function onLead(e){
   const s=LEAD_SERVICES.find(x=>x.v===svc),ref=genRef("ES");
   const sent=await post({type:"lead",ref,name,phone:"+91"+phone,service:s.en,serviceId:svc,lang:fd.get("lang"),consent:true,consentText:"Agreed to be contacted on WhatsApp/phone about the selected service; can reply STOP.",ts:new Date().toISOString()});
   track("generate_lead",{form:"whatsapp_info",service:svc});
+  if(!sent)openWA(waUrl(`Hello Esens Hospital, I'm ${name}. I'd like details about: ${s.en}. (Ref ${ref})`));
   f.hidden=true; const r=$("#lead-result"); r.classList.add("show");
   r.innerHTML=`<span class="badge b-blue">${L("Request received","അഭ്യർത്ഥന ലഭിച്ചു")}</span><h3 class="h2" style="margin:12px 0 6px;font-size:24px">${sent?L("Thank you — check your WhatsApp","നന്ദി — വാട്സ്ആപ്പ് നോക്കൂ"):L("One more step","ഒരു ചുവട് കൂടി")}</h3>
-   <p class="muted" style="margin:0 0 16px">${sent?L(`Reception will send details about ${esc(s.en)} to +91 ${phone}.`,`വിവരങ്ങൾ +91 ${phone} ലേക്ക് അയയ്ക്കും.`):L("Tap below to send your question to reception on WhatsApp.","ചോദ്യം വാട്സ്ആപ്പിൽ അയയ്ക്കാൻ താഴെ ടാപ്പ് ചെയ്യുക.")}</p>
+   <p class="muted" style="margin:0 0 16px">${sent?L(`Reception will send details about ${esc(s.en)} to +91 ${phone}.`,`വിവരങ്ങൾ +91 ${phone} ലേക്ക് അയയ്ക്കും.`):L("WhatsApp has opened with your question typed. Press Send so reception receives it. If it did not open, tap below.","നിങ്ങളുടെ ചോദ്യം ടൈപ്പ് ചെയ്ത നിലയിൽ വാട്സ്ആപ്പ് തുറന്നിട്ടുണ്ട്. റിസപ്ഷനിൽ ലഭിക്കാൻ Send അമർത്തുക. തുറന്നില്ലെങ്കിൽ താഴെ ടാപ്പ് ചെയ്യുക.")}</p>
    <div class="btn-group"><a class="btn ${sent?"btn-secondary":"btn-primary"}" href="${waUrl(`Hello Esens Hospital, I'm ${name}. I'd like details about: ${s.en}. (Ref ${ref})`)}" target="_blank" rel="noopener">${L("Open WhatsApp","വാട്സ്ആപ്പ് തുറക്കുക")}</a><button class="btn btn-ghost" type="button" id="lead-again">${L("Ask something else","മറ്റൊന്ന് ചോദിക്കുക")}</button></div>`;
   r.focus();
   $("#lead-again").onclick=()=>{f.reset();f.hidden=false;r.classList.remove("show");r.innerHTML="";$("#l-name").focus();};
@@ -464,8 +468,9 @@ async function onEnquiry(e){
   if(!ok){focusFirstError(f);return;}
   const ref=genRef("EQ"),sent=await post({type:"enquiry",ref,name,phone:"+91"+phone,kind:fd.get("kind"),message:msg,consent:true,ts:new Date().toISOString()});
   track("enquiry_submit",{form:"enquiry",type:fd.get("kind")});
+  if(!sent)openWA(waUrl(`${fd.get("kind")} from ${name} (+91 ${phone}):\n${msg}\nRef: ${ref}`));
   f.hidden=true; const r=$("#enq-result"); r.classList.add("show");
-  r.innerHTML=`<div class="alert alert-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><div><strong>${sent?"Enquiry received":"Almost done"}</strong>Reference <span class="ref">${ref}</span>. ${sent?"We'll get back to you.":"Tap below to send it on WhatsApp."}</div></div><a class="btn btn-primary" style="margin-top:12px" href="${waUrl(`${fd.get("kind")} from ${name} (+91 ${phone}):\n${msg}\nRef: ${ref}`)}" target="_blank" rel="noopener">${sent?"Also send on WhatsApp":"Send on WhatsApp"}</a>`;
+  r.innerHTML=`<div class="alert alert-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><div><strong>${sent?"Enquiry received":"Almost done"}</strong>Reference <span class="ref">${ref}</span>. ${sent?"We'll get back to you.":"WhatsApp has opened with your message typed. Press Send so we receive it, or tap below if it did not open."}</div></div><a class="btn btn-primary" style="margin-top:12px" href="${waUrl(`${fd.get("kind")} from ${name} (+91 ${phone}):\n${msg}\nRef: ${ref}`)}" target="_blank" rel="noopener">${sent?"Also send on WhatsApp":"Send on WhatsApp"}</a>`;
   r.focus();
 }
 
