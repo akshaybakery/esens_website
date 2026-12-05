@@ -355,6 +355,9 @@ function dateOk(doc,v){
   if(doc.monthly) return isFirstSunday(d);
   return true;
 }
+// First date from today (IST) on which the chosen doctor consults; today when no doctor is chosen.
+function nextValidDate(doc){const t=nowIST();t.setHours(0,0,0,0);for(let i=0;i<120;i++){const d=new Date(t);d.setDate(t.getDate()+i);const v=iso(d);if(dateOk(doc,v))return v;}return iso(t);}
+function setDefaultDate(){const el=$("#b-date"),doc=docByName($("#b-doc").value);if(!el.value||!dateOk(doc,el.value)||el.value<iso(nowIST()))el.value=nextValidDate(doc);}
 function bindLinks(){
   const WA={general:"Hello Esens Hospital, I'd like to book an appointment.",inpatient:"Hello Esens Hospital, I'd like to ask about inpatient admission / a private suite."};
   $$("[data-wa]").forEach(a=>{a.href=waUrl(WA[a.dataset.wa]||WA.general);a.target="_blank";a.rel="noopener";});
@@ -421,16 +424,16 @@ async function onBook(e){
   const btn=f.querySelector("[type=submit]");btn.disabled=true;btn.textContent=L("Sending…","അയയ്ക്കുന്നു…");
   const ref=genRef("AP"),deptLabel=dept==="unsure"?"Not sure":DEPT[dept].en;
   const payload={type:"appointment",ref,name,phone:"+91"+phone,age:fd.get("age")||"",patient:fd.get("who"),department:deptLabel,doctor:doctor||"Any",date:date||"Flexible",notes:(fd.get("notes")||"").trim(),lang:LANG,consent:true,ts:new Date().toISOString()};
+  const msg=`Appointment request\nRef: ${ref}\nName: ${name}\nMobile: +91 ${phone}${payload.age?`\nAge: ${payload.age}`:""}\nDepartment: ${deptLabel}\nDoctor: ${payload.doctor}\nPreferred date: ${payload.date}${payload.notes?`\nReason: ${payload.notes}`:""}`;
+  let waOpened=false;try{waOpened=!!window.open(waUrl(msg),"_blank");}catch(err){}
   const sent=await post(payload);
   track("appointment_request",{form:"appointment",department:dept,doctor_selected:doctor?"yes":"no"});
-  const msg=`Appointment request\nRef: ${ref}\nName: ${name}\nMobile: +91 ${phone}${payload.age?`\nAge: ${payload.age}`:""}\nDepartment: ${deptLabel}\nDoctor: ${payload.doctor}\nPreferred date: ${payload.date}${payload.notes?`\nReason: ${payload.notes}`:""}`;
-  if(!sent)openWA(waUrl(msg));
   f.hidden=true;
   $$("#book-steps li").forEach((li,i)=>{li.className=i===0?"done":i===1?"current":"";});
   const r=$("#book-result");r.classList.add("show");
   r.innerHTML=`<span class="badge b-blue">${L("Request received — not yet confirmed","അഭ്യർത്ഥന ലഭിച്ചു — ഇനിയും ഉറപ്പായിട്ടില്ല")}</span>
    <h3 class="h2" style="margin:12px 0 6px;font-size:24px">${sent?L("We've received your request","നിങ്ങളുടെ അഭ്യർത്ഥന ലഭിച്ചു"):L("One more step: press Send in WhatsApp","ഒരു ചുവട് കൂടി: വാട്സ്ആപ്പിൽ Send അമർത്തുക")}</h3>
-   <p class="muted" style="margin:0 0 12px">${sent?L("Reception will call or WhatsApp you to confirm a time. Your appointment is confirmed only after that.","സമയം ഉറപ്പാക്കാൻ റിസപ്ഷൻ വിളിക്കും / വാട്സ്ആപ്പ് ചെയ്യും. അതിന് ശേഷം മാത്രമേ അപ്പോയിന്റ്മെന്റ് ഉറപ്പാകൂ."):L("WhatsApp has opened with your request already typed. Press Send so reception receives it; they will reply to confirm a time. If WhatsApp did not open, tap the button below.","നിങ്ങളുടെ അഭ്യർത്ഥന ടൈപ്പ് ചെയ്ത നിലയിൽ വാട്സ്ആപ്പ് തുറന്നിട്ടുണ്ട്. റിസപ്ഷനിൽ ലഭിക്കാൻ Send അമർത്തുക; സമയം ഉറപ്പാക്കി മറുപടി ലഭിക്കും. വാട്സ്ആപ്പ് തുറന്നില്ലെങ്കിൽ താഴെയുള്ള ബട്ടൺ അമർത്തുക.")}</p>
+   <p class="muted" style="margin:0 0 12px">${sent?(L("Reception will call or WhatsApp you to confirm a time. Your appointment is confirmed only after that.","സമയം ഉറപ്പാക്കാൻ റിസപ്ഷൻ വിളിക്കും / വാട്സ്ആപ്പ് ചെയ്യും. അതിന് ശേഷം മാത്രമേ അപ്പോയിന്റ്മെന്റ് ഉറപ്പാകൂ.")+" "+(waOpened?L("WhatsApp has also opened with your request typed in: press Send there too.","നിങ്ങളുടെ അഭ്യർത്ഥന ടൈപ്പ് ചെയ്ത നിലയിൽ വാട്സ്ആപ്പും തുറന്നിട്ടുണ്ട്: അവിടെയും Send അമർത്തുക."):L("You can also send it on WhatsApp below.","താഴെയുള്ള ബട്ടൺ വഴി വാട്സ്ആപ്പിലും അയയ്ക്കാം."))):L("WhatsApp has opened with your request already typed. Press Send so reception receives it; they will reply to confirm a time. If WhatsApp did not open, tap the button below.","നിങ്ങളുടെ അഭ്യർത്ഥന ടൈപ്പ് ചെയ്ത നിലയിൽ വാട്സ്ആപ്പ് തുറന്നിട്ടുണ്ട്. റിസപ്ഷനിൽ ലഭിക്കാൻ Send അമർത്തുക; സമയം ഉറപ്പാക്കി മറുപടി ലഭിക്കും. വാട്സ്ആപ്പ് തുറന്നില്ലെങ്കിൽ താഴെയുള്ള ബട്ടൺ അമർത്തുക.")}</p>
    <dl class="stack-2" style="margin:0 0 16px;padding:12px 16px;background:var(--gray-50);border:1px solid var(--border);border-radius:8px;font-size:14.5px">
      <div class="row between"><dt class="muted">${L("Reference","റഫറൻസ്")}</dt><dd style="margin:0"><span class="ref">${ref}</span></dd></div>
      <div class="row between"><dt class="muted">${L("Patient","രോഗി")}</dt><dd style="margin:0;font-weight:600">${esc(name)}</dd></div>
@@ -438,9 +441,9 @@ async function onBook(e){
      <div class="row between"><dt class="muted">${L("Doctor","ഡോക്ടർ")}</dt><dd style="margin:0;font-weight:600">${esc(doctor||L("Any available","ലഭ്യമായ ഡോക്ടർ"))}</dd></div>
      <div class="row between"><dt class="muted">${L("Preferred date","തീയതി")}</dt><dd style="margin:0;font-weight:600">${date?fmtDate(new Date(date+"T00:00")):L("Flexible","ഏത് ദിവസവും")}</dd></div>
    </dl>
-   <div class="btn-group"><a class="btn ${sent?"btn-secondary":"btn-primary"}" href="${waUrl(msg)}" target="_blank" rel="noopener">${sent?L("Also send on WhatsApp","വാട്സ്ആപ്പിലും അയയ്ക്കുക"):L("Send on WhatsApp","വാട്സ്ആപ്പിൽ അയയ്ക്കുക")}</a><button class="btn btn-ghost" type="button" id="book-again">${L("Make another request","മറ്റൊരു അഭ്യർത്ഥന")}</button></div>`;
+   <div class="btn-group"><a class="btn ${sent?"btn-secondary":"btn-primary"}" href="${waUrl(msg)}" target="_blank" rel="noopener">${sent?L("Send on WhatsApp","വാട്സ്ആപ്പിൽ അയയ്ക്കുക"):L("Send on WhatsApp","വാട്സ്ആപ്പിൽ അയയ്ക്കുക")}</a><button class="btn btn-secondary" type="button" id="book-again">${L("Book another appointment","മറ്റൊരു അപ്പോയിന്റ്മെന്റ് ബുക്ക് ചെയ്യുക")}</button></div>`;
   r.focus();
-  $("#book-again").onclick=()=>{f.reset();btn.disabled=false;btn.textContent=L("Send Appointment Request","അപ്പോയിന്റ്മെന്റ് അഭ്യർത്ഥന അയയ്ക്കുക");f.hidden=false;r.classList.remove("show");r.innerHTML="";$$("#book-steps li").forEach((li,i)=>li.className=i===0?"current":"");renderBookDocs();$("#b-name").focus();};
+  $("#book-again").onclick=()=>{f.reset();$("#b-name").value=name;$("#b-phone").value=phone;btn.disabled=false;btn.textContent=L("Send Appointment Request","അപ്പോയിന്റ്മെന്റ് അഭ്യർത്ഥന അയയ്ക്കുക");f.hidden=false;r.classList.remove("show");r.innerHTML="";$$("#book-steps li").forEach((li,i)=>li.className=i===0?"current":"");renderBookDocs();setDefaultDate();setErr("b-date","");$("#b-dept").focus();};
 }
 async function onLead(e){
   e.preventDefault(); const f=e.target,fd=new FormData(f); if(fd.get("company"))return;
@@ -505,8 +508,8 @@ $("#days").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].include
 $("#doc-type").addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(!b)return;docType=b.dataset.type;$$("#doc-type button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderDoctors();});
 $("#doc-search").addEventListener("input",e=>{docQ=e.target.value;renderDoctors();});
 $("#doc-dept").addEventListener("change",e=>{docDept=e.target.value;renderDoctors();});
-$("#b-dept").addEventListener("change",()=>{renderBookDocs();setErr("b-dept","");});
-$("#b-doc").addEventListener("change",()=>{dateHint();setErr("b-date","");});
+$("#b-dept").addEventListener("change",()=>{renderBookDocs();setDefaultDate();dateHint();setErr("b-dept","");setErr("b-date","");});
+$("#b-doc").addEventListener("change",()=>{setDefaultDate();dateHint();setErr("b-date","");});
 $("#b-date").addEventListener("change",()=>{const d=docByName($("#b-doc").value),v=$("#b-date").value;setErr("b-date",dateOk(d,v)?"":L(`${d.name} does not consult on that date. ${d.dates?"Choose a confirmed clinic date shown above, or call reception for other dates.":"See the consulting days above."}`,"ഈ തീയതിയിൽ ഡോക്ടർ ലഭ്യമല്ല."));});
 $("#book-form").addEventListener("submit",onBook);
 $("#lead-form").addEventListener("submit",onLead);
@@ -517,7 +520,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElem
 /* ===================== INIT ===================== */
 (function(){
   $("#yr").textContent=new Date().getFullYear();
-  $("#b-date").min=iso(nowIST());
+  $("#b-date").min=iso(nowIST());setDefaultDate();
   if(CONFIG.googleRating){const r=$("#g-rating");r.hidden=false;r.innerHTML=`<a class="reviews-link" href="${CONFIG.reviewsUrl}" style="color:var(--text-2);text-decoration:none"><span aria-hidden="true" style="color:#B54708">★</span> <b style="color:var(--text)">${CONFIG.googleRating.stars}</b> on Google · <span style="text-decoration:underline">${CONFIG.googleRating.count} reviews</span></a>`;bindLinks();}
   if(CONFIG.heroPhoto){$("#hero-side").innerHTML=`<figure class="photo hero-photo" style="margin:0"><img src="${esc(CONFIG.heroPhoto)}" srcset="${esc(CONFIG.heroPhotoSmall||CONFIG.heroPhoto)} 900w, ${esc(CONFIG.heroPhoto)} 1600w" sizes="(max-width: 900px) 100vw, 560px" width="1600" height="900" fetchpriority="high" alt="Esens Hospital building near the New Bus Stand, Mathamangalam"><figcaption class="photo-cap"><b data-i18n="photo_cap_t">Esens Hospital</b><span data-i18n="photo_cap">Near New Bus Stand, Mathamangalam (M.M. Bazar), Kannur 670306</span></figcaption></figure>`;}
   let embedded=true;try{embedded=window.self!==window.top;}catch(e){}
