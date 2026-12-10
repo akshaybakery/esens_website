@@ -45,6 +45,8 @@ for url in urls:
     assert file.is_file(), file
     page = Page(file)
     assert page.title == 1 and page.h1 == 1 and page.canonical == [url] and page.description, url
+    assert len(page.description) == 1 and len(page.description[0]) <= 160, (url, "meta description must be one tag of at most 160 characters")
+    assert "#" not in page.links, (url, 'placeholder link href="#"')
     if path != "/":
         assert any(link.startswith("tel:") for link in page.links), url
         assert "/#book" in page.links, url

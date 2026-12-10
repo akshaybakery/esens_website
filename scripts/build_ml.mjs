@@ -43,6 +43,15 @@ const ADDRESS = { "@type": "PostalAddress",
   addressLocality: "Mathamangalam", addressRegion: "Kerala", postalCode: "670306", addressCountry: "IN" };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Meta descriptions: use the first candidate that fits in 160 characters (else shorten the last one at a word break).
+const DESC_MAX = 160;
+const firstSentence = (s) => { const m = String(s).match(/^.*?[.।](?=\s|$)/); return m ? m[0] : String(s); };
+function fitDesc(candidates) {
+  const ok = candidates.find((c) => [...c].length <= DESC_MAX);
+  if (ok) return ok;
+  const last = [...candidates[candidates.length - 1]].slice(0, DESC_MAX - 1).join("");
+  return last.slice(0, last.lastIndexOf(" ")) + "…";
+}
 const fmt12 = (t) => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + ap; };
 const deptName = (id) => DEPT[id].ml;
 const days = (list) => {
@@ -111,7 +120,12 @@ for (const [slug, id] of PAGES) {
   const visiting = id && doctorsFor(id).some((d) => d.type === "visiting");
   const crumb = id ? deptName(id) : "ലബോറട്ടറി, എക്സ്-റേ, ഇ.സി.ജി";
   const title = `${id ? deptName(id) : "ലബോറട്ടറി, ഡിജിറ്റൽ എക്സ്-റേ, ഇ.സി.ജി"} — മാതമംഗലം, കണ്ണൂർ | ${NAME}`;
-  const desc = `${lead} ${NAME}, മാതമംഗലം, കണ്ണൂർ. വിളിക്കുക: +91 62357 69975.`;
+  const desc = fitDesc([
+    `${lead} ${NAME}, മാതമംഗലം, കണ്ണൂർ. വിളിക്കുക: +91 62357 69975.`,
+    `${lead} ${NAME}, മാതമംഗലം. ഫോൺ: +91 62357 69975.`,
+    `${firstSentence(lead)} ${NAME}, മാതമംഗലം, കണ്ണൂർ. വിളിക്കുക: +91 62357 69975.`,
+    `${crumb} — ${NAME}, മാതമംഗലം, കണ്ണൂർ. വിളിക്കുക: +91 62357 69975.`,
+  ]);
   // Optional longer Malayalam content for a department: scripts/ml_extra/<slug>.html (replaces the short notes below)
   const extraFile = path.join(ROOT, "scripts", "ml_extra", slug + ".html");
   const extra = fs.existsSync(extraFile) ? fs.readFileSync(extraFile, "utf8").trim() : "";
@@ -132,7 +146,11 @@ for (const [slug, id] of PAGES) {
 {
   const url = ORIGIN + "/ml/", enUrl = ORIGIN + "/";
   const title = `${NAME}, മാതമംഗലം, കണ്ണൂർ | 24×7 കാഷ്വാലിറ്റി, ഒ.പി., ലാബ്`;
-  const desc = `${ML.hero_over}. ${ML.hero_sub}`.slice(0, 300);
+  const desc = fitDesc([
+    `${ML.hero_over}. ${ML.hero_sub}`,
+    `${NAME}, ${ML.hero_over}. ${firstSentence(ML.hero_sub)} ഫോൺ: +91 62357 69975.`,
+    `${NAME}, ${ML.hero_over}. ${firstSentence(ML.hero_sub)}`,
+  ]);
   const faqs = [];
   for (let i = 1; ML["faq" + i + "q"]; i++) faqs.push([ML["faq" + i + "q"], ML["faq" + i + "a"]]);
   const svc = [["lab", "ലബോറട്ടറി"], ["xray", "ഡിജിറ്റൽ എക്സ്-റേ"], ["pill", "ഫാർമസി"], ["ecg", "ഇ.സി.ജി"], ["bed", "കിടത്തിച്ചികിത്സ"], ["move", "ഫിസിയോതെറാപ്പി"]];
