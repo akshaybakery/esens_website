@@ -29,7 +29,7 @@ const DEPT = Object.fromEntries(D.DEPTS.map((d) => [d.id, d]));
 const ML = D.ML;
 
 const PAGES = [
-  ["casualty", "casualty"], ["paediatrics", "paed"], ["general-medicine", "gm"], ["orthopaedics", "ortho"],
+  ["casualty", "casualty"], ["paediatrics", "paed"], ["orthopaedics", "ortho"],
   ["neurology", "neuro"], ["gastroenterology", "gastro"], ["nephrology", "nephro"],
   ["endocrinology", "endo"], ["oncology", "onco"], ["diagnostics", null],
 ];

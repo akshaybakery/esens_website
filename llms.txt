@@ -7,7 +7,6 @@ Patients come mainly from Mathamangalam and nearby areas of Kannur district. The
 ## Departments
 - [24-hour casualty](https://www.esens.in/services/casualty/): emergency and acute care, open 24 hours, all 365 days
 - [Paediatrics](https://www.esens.in/services/paediatrics/): Monday to Saturday, morning and evening clinics
-- [General medicine](https://www.esens.in/services/general-medicine/): Tuesday, Thursday, Saturday and Sunday, 4:00 to 6:00 PM
 - [Orthopaedics](https://www.esens.in/services/orthopaedics/): Monday and Friday, 6:00 to 7:30 PM
 - [Neurology](https://www.esens.in/services/neurology/): visiting neurologist from Indiana Hospital, Mangalore, first Sunday of each month
 - [Gastroenterology](https://www.esens.in/services/gastroenterology/): visiting consultant from KMC, Mangalore
